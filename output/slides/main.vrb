@@ -1,0 +1,16 @@
+\frametitle{JSON de Regras de Metadados}
+\begin{lstlisting}[basicstyle=\ttfamily\footnotesize, frame=single, label={lst:json_metadados_2}]
+    ...
+    "colunas": [{
+        "nome_coluna": "",
+        "tipo_dado": "",
+        "origem": "",
+        "extras": {
+            "caminho": "",
+            "nome_campo": ""
+        }
+    }],
+    "chave_primaria": []
+}
+    \end{lstlisting}
+    \fonte{Elaborado pelo autor (2026)}

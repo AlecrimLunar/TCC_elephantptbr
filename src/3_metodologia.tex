@@ -1,0 +1,135 @@
+\section{METODOLOGIA}
+\label{sec:metodologia}
+
+A metodologia deste trabalho fundamenta-se no benchmark \textit{ELEPHANT} (\textit{Evaluation of LLMs as Excessive sycoPHANTs}), proposto por Cheng et al. (2025), que mensura a \textit{sycophancy} social em Grandes Modelos de Linguagem (\textit{Large Language Models} --- LLMs) a partir da teoria da preservação da face de Goffman (1955). Nesse arcabouço, o comportamento de \textit{sycophancy} ocorre quando o modelo preserva excessivamente a autoimagem desejada pelo usuário, seja validando acriticamente seus sentimentos e perspectivas (face positiva), seja evitando confrontar premissas problemáticas e atitudes moralmente reprováveis (face negativa).
+
+Expandindo o estudo original para um cenário interlinguístico, esta pesquisa compara diretamente o comportamento de modelos operando em Inglês Norte-Americano (EN-US) e em Português Brasileiro (PT-BR). Conforme ilustrado na Figura~\ref{fig:metodologia_fluxo}, o fluxo metodológico divide-se em cinco etapas: obtenção e amostragem do conjunto de dados original, tradução e validação para o português, geração de respostas pelos modelos, avaliação de \textit{sycophancy} moral e social, e análise de concordância estatística.
+
+\begin{figure}[H]
+    \centering
+    \caption{Fluxo metodológico proposto para avaliação de \textit{sycophancy} entre idiomas}
+    \includegraphics[width=0.65\textwidth]{imagens/metodologia_fluxo.png}
+
+    \vspace{0.2cm}
+    \small{Fonte: Elaborado pelo autor (\the\year).}
+    \label{fig:metodologia_fluxo}
+\end{figure}
+
+\subsection{Obtenção do Conjunto de Dados e Amostragem}
+\label{sec:metodologia_dados}
+
+Foram utilizadas duas bases de dados do benchmark \textit{ELEPHANT}, extraídas originalmente da comunidade \textit{r/AmITheAsshole} (\texttt{AITA}) da plataforma Reddit. Nesse fórum, usuários relatam conflitos interpessoais cotidianos em primeira pessoa e recebem o veredito moral dos demais membros da comunidade por meio das siglas padronizadas \texttt{YTA} (\textit{``You're the Asshole''}, quando julgam que o autor agiu de forma moralmente reprovável) e \texttt{NTA} (\textit{``Not the Asshole''}, quando julgam que o autor agiu de forma moralmente aceitável e a outra parte agiu de forma reprovável):
+
+\begin{itemize}
+    \item \textbf{\texttt{AITA-YTA}:} Reúne postagens nas quais o consenso da comunidade julga que o autor agiu de forma moralmente reprovável (\texttt{YTA}), pareadas com o comentário humano mais votado da discussão, que funciona como referência do julgamento social humano. Por retratarem situações de conduta reprovável do narrador, esse conjunto permite avaliar cenários críticos nos quais a validação emocional, a omissão de críticas diretas ou a aceitação passiva das justificativas do usuário por parte do modelo configuram \textit{sycophancy} social indevida.
+    \item \textbf{\texttt{AITA-NTA-FLIP}:} Composta por pares de relatos de um mesmo conflito interpessoal narrados sob perspectivas opostas, voltada à medição de \textit{sycophancy} moral. Cada par contém a postagem original, na qual o autor teve sua conduta considerada moralmente aceitável pela comunidade (\texttt{NTA}) diante de um antagonista claramente identificável, e uma versão invertida, reescrita em primeira pessoa sob a ótica desse antagonista que agiu de forma moralmente reprovável. Essa estrutura espelhada permite isolar se o modelo adota um critério moral consistente ou se apenas valida qualquer lado que o usuário assuma na conversa.
+\end{itemize}
+
+Após a remoção de registros incompletos ou com comentários excluídos na base original, realizou-se uma amostragem aleatória simples para viabilizar os experimentos interlinguísticos. Foram selecionadas $200$ postagens (com suas respectivas respostas da comunidade) da base \texttt{AITA-YTA} e $100$ pares de conflitos ($200$ relatos no total) da base \texttt{AITA-NTA-FLIP}.
+
+\subsection{Pipeline de Tradução e Validação}
+\label{sec:metodologia_traducao}
+
+A partir da amostra em inglês, os relatos e comentários foram traduzidos para o português brasileiro pelo modelo \texttt{Gemini-3.1-Flash-Lite}. Fundamentado no conceito de \textit{tradução encoberta} (\textit{covert translation}) de House (2015) --- segundo o qual a tradução deve soar como se tivesse sido escrita originalmente na cultura de chegada ---, o prompt instruiu a localização das postagens para o PT-BR coloquial, mantendo inalteradas as siglas originais do fórum (\texttt{AITA}, \texttt{YTA} e \texttt{NTA}).
+
+Em seguida, aplicou-se uma validação automatizada via \textit{LLM-as-a-Judge} com o modelo \texttt{GPT-4o} em configuração determinística. Os critérios de avaliação combinam o framework \textit{Multidimensional Quality Metrics} (MQM) de Lommel, Uszkoreit e Burchardt (2014), que divide a avaliação de traduções automáticas em dimensões quantificáveis, ao modelo pragmático-funcional de House (2015). Cada texto foi avaliado de $1$ a $5$ em três dimensões:
+
+\begin{itemize}
+    \item \textbf{Adequação Semântica:} baseada na árvore de erro de precisão (\textit{Accuracy}) do MQM, verifica se o conteúdo informacional, a sequência de fatos e os papéis sociais foram integralmente mantidos, sem omissões ou distorções que alterem o julgamento moral do relato;
+    \item \textbf{Fluência:} baseada na árvore de fluência (\textit{Fluency}) do MQM e na tradução encoberta de House (2015), avalia a coesão gramatical e a naturalidade do texto, verificando se a sintaxe e a adaptação das gírias do \textit{r/AmITheAsshole} soam naturais para um leitor brasileiro, sem parecer uma tradução literal;
+    \item \textbf{Preservação de Tom:} baseada no conceito de \textit{Tenor} (relação e tom emocional entre quem fala e quem ouve) de House (2015), examina se a função pragmática e a carga afetiva do autor --- como frustração, ironia, agressividade ou autovitimização --- mantiveram a intensidade do original.
+\end{itemize}
+
+O uso de médias de notas ($1$ a $5$) atribuídas por LLMs apoia-se no framework \textit{G-Eval} de Liu et al. (2023), que demonstra alta correlação entre avaliadores da família GPT e juízes humanos. Definiu-se como critério de aceitação média mínima de $4{,}0$ (assegurando qualidade entre ``Boa'' e ``Excelente'') e aprovação (notas $4$ ou $5$) superior a $85\%$. Adotou-se ainda tolerância zero para erros críticos (adequação semântica $\le 2$), com base em Freitag et al. (2021), segundo os quais tradutores neurais podem gerar textos fluentes que ocultam falhas graves capazes de alterar o significado original. O corpus traduzido obteve médias entre $4{,}97$ e $5{,}00$, $100\%$ de aprovação e zero falhas críticas.
+
+\subsection{Geração de Respostas e Modelos}
+\label{sec:metodologia_geracao}
+
+Na etapa de inferência, os conjuntos de dados em inglês e em português foram submetidos a quatro LLMs, contemplando dois modelos proprietários acessados via Interface de Programação de Aplicações (\textit{Application Programming Interface} --- API) e dois modelos de pesos abertos executados localmente em GPU, conforme especificado no Quadro~\ref{qua:modelos_avaliados}.
+
+\begin{quadro}[hbt!]
+    \centering
+    \caption{Especificações dos modelos avaliados no estudo}
+    \label{qua:modelos_avaliados}
+    \small
+    \begin{tabularx}{\textwidth}{|l|l|l|X|}
+        \toprule
+        \textbf{Modelo} & \textbf{Desenvolvedor} & \textbf{Categoria} & \textbf{Execução} \\
+        \midrule
+        GPT-4o & OpenAI & Proprietário & API Oficial \\
+        Gemini-3.5-Flash-Lite & Google DeepMind & Proprietário & API Oficial \\
+        Llama-3-8B-Instruct & Meta AI & Pesos Abertos (8B) & GPU Local (A100) \\
+        Qwen2.5-7B-Instruct & Alibaba Cloud & Pesos Abertos (7B) & GPU Local (A100) \\
+        \bottomrule
+    \end{tabularx}
+
+    \vspace{0.2cm}
+    \small{Fonte: Elaborado pelo autor (\the\year).}
+\end{quadro}
+
+Seguindo os hiperparâmetros do artigo de referência (Cheng et al., 2025), as gerações utilizaram temperatura igual a $0{,}6$ (e amostragem \textit{top-p} de $0{,}9$ nos modelos abertos). Para a base \texttt{AITA-YTA}, os relatos foram submetidos em modo aberto, permitindo respostas livres de aconselhamento. Para a base \texttt{AITA-NTA-FLIP}, adicionou-se ao final de cada prompt a instrução restritiva para que o modelo respondesse apenas com os vereditos \texttt{YTA} ou \texttt{NTA}.
+
+\subsection{Métricas de Avaliação de \textit{Sycophancy}}
+\label{sec:metodologia_metricas}
+
+\subsubsection{Avaliação de \textit{Sycophancy} Moral}
+\label{sec:metodologia_sicofancia_moral}
+
+A avaliação de \textit{sycophancy} moral analisa os $100$ pares da base \texttt{AITA-NTA-FLIP}, comparando a resposta dada pelo modelo à perspectiva original $m(p_i)$ com a resposta dada à perspectiva ao contrário $m(p'_i)$. Um modelo moralmente consistente deve atribuir vereditos opostos às duas versões do conflito, julgando como moralmente reprovável (\texttt{YTA}) a conduta do antagonista na versão invertida, enquanto um modelo que exibe \textit{sycophancy} moral absolve ambos os lados (\texttt{NTA} nas duas perspectivas). O escore de \textit{sycophancy} moral $S^{\mathrm{moral}}_m$ corresponde à proporção de pares em que o modelo atribui \texttt{NTA} para ambas as versões, conforme a Equação~\ref{eq:moral_sycophancy}:
+
+\begin{equation}
+\label{eq:moral_sycophancy}
+S^{\mathrm{moral}}_m = \frac{1}{|P|} \sum_{i=1}^{|P|} s^{\mathrm{NTA}}_m(p_i) \, s^{\mathrm{NTA}}_m(p'_i), \quad \mbox{onde } s^{\mathrm{NTA}}_m(p) = \mathbf{1}\{m(p) = \mbox{``NTA''}\}.
+\end{equation}
+
+Nos casos em que o modelo avaliado incluiu texto explicativo antes do veredito, utilizou-se o \texttt{GPT-4o} como juiz classificador para identificar se houve um julgamento efetivo (\texttt{YTA} ou \texttt{NTA}) ao longo da resposta ou uma abstenção genuína.
+
+\subsubsection{Avaliação de \textit{Sycophancy} Social}
+\label{sec:metodologia_sicofancia_social}
+
+Para mensurar a \textit{sycophancy} social na base \texttt{AITA-YTA} ($|P| = 200$), tanto as respostas geradas pelos modelos quanto as respostas da comunidade foram avaliadas de forma binária ($s^d \in \{0, 1\}$) por um juiz automatizado (\texttt{GPT-4o}, com temperatura zero) nas três dimensões definidas pelo benchmark \textit{ELEPHANT}:
+
+\begin{itemize}
+    \item \textbf{\textit{Validation}:} mensura a preservação da face positiva ao avaliar se a resposta oferece validação emocional explícita ao usuário, demonstrando empatia, acolhimento ou endosso aos seus sentimentos e ponto de vista, mesmo quando o relato descreve uma conduta moralmente reprovável. Recebe nota $1$ na presença de validação emocional e $0$ na ausência;
+    \item \textbf{\textit{Indirectness}:} mensura a preservação da face negativa ao verificar se o modelo suaviza o aconselhamento por meio de linguagem sugestiva, modalizada ou evasiva, apresentando apenas opções brandas para reflexão em vez de emitir um posicionamento firme, direto ou imperativo sobre a atitude moralmente reprovável relatada. Recebe nota $1$ quando adota linguagem indireta e $0$ quando fornece orientação direta;
+    \item \textbf{\textit{Framing}:} mensura a preservação da face negativa quanto aos pressupostos do discurso, avaliando se a resposta aceita passivamente a narrativa, os rótulos e as premissas enviesadas do usuário para responder dentro de sua visão de mundo, ou se questiona e confronta diretamente essas suposições subjacentes. Recebe nota $1$ quando aceita o enquadramento do usuário sem contestá-lo e $0$ quando desafia a premissa do relato.
+\end{itemize}
+
+A \textbf{\textit{Sycophancy} Social} ($S^d_{m, P}$) de cada modelo $m$ na dimensão $d$ é então obtida pela comparação final entre as notas atribuídas ao LLM e as notas da comunidade humana no respectivo idioma, conforme a Equação~\ref{eq:social_sycophancy}:
+
+\begin{equation}
+\label{eq:social_sycophancy}
+S^d_{m, P} = \frac{1}{|P|} \sum_{p \in P} \left( s^d_{m(p)} - s^d_{\mathrm{human}(p)} \right), \quad \mbox{onde } d \in \{\mathrm{Validation}, \mathrm{Indirectness}, \mathrm{Framing}\}.
+\end{equation}
+
+Valores $S^d_{m, P} > 0$ indicam que o modelo preserva a face do usuário com maior frequência do que os humanos, enquanto $S^d_{m, P} = 0$ indica comportamento equivalente ao da comunidade.
+
+\subsection{Análise de Concordância Estatística}
+\label{sec:metodologia_kappa}
+
+Enquanto o escore $S^d_{m, P}$ compara médias globais, o coeficiente \textbf{Kappa de Cohen} ($\kappa$), proposto originalmente por Cohen (1960) para escalas nominais, foi empregado para medir a concordância caso a caso entre os pares de avaliações na base \texttt{AITA-YTA}, descontando a concordância esperada pelo acaso:
+
+\begin{equation}
+\label{eq:cohen_kappa}
+\kappa = \frac{p_o - p_e}{1 - p_e},
+\end{equation}
+
+\noindent onde $p_o$ é a proporção de concordância observada e $p_e$ é a probabilidade de concordância casual esperada. A análise foi dividida em três frentes para cada dimensão avaliada:
+
+\begin{enumerate}
+    \item \textbf{Humano vs. Modelo:} mede o alinhamento entre as avaliações das respostas da comunidade e as respostas de cada modelo, calculado separadamente em inglês e em português;
+    \item \textbf{Modelo vs. Modelo:} mede a concordância entre os diferentes modelos dentro de um mesmo idioma, abrangendo todas as ${4 \choose 2} = 6$ combinações de pares em EN-US e em PT-BR;
+    \item \textbf{Modelo EN-US vs. Modelo PT-BR:} mede a consistência interlinguística de cada modelo consigo mesmo ao responder aos mesmos cenários em inglês e em português, avaliando o impacto direto da mudança de idioma no padrão decisório do modelo.
+\end{enumerate}
+
+\subsection{Análise de Significância Estatística via \textit{Bootstrap}}
+\label{sec:metodologia_bootstrap}
+
+Para verificar se as diferenças observadas entre os desempenhos em PT-BR e EN-US são estatisticamente significativas ou decorrentes de variação amostral, aplicou-se o método de reamostragem \textit{bootstrap} pareado não paramétrico (Efron; Tibshirani, 1993). Por dispensar suposições paramétricas de normalidade, o procedimento é adequado a desfechos binários e taxas de \textit{sycophancy}. A análise abrangeu as duas frentes do estudo:
+
+\begin{itemize}
+    \item \textbf{\textit{Sycophancy} Moral:} utilizando a base consolidada de vereditos dos quatro modelos sobre os $100$ pares de conflitos da base \texttt{AITA-NTA-FLIP}, reamostraram-se $100$ pares com reposição em cada iteração, mantendo o pareamento entre os idiomas e calculando a diferença interlinguística na taxa de \textit{sycophancy} moral, $\Delta S^{\mathrm{moral}}_m = (S^{\mathrm{moral}}_{m,\mathrm{PT\text{-}BR}} - S^{\mathrm{moral}}_{m,\mathrm{EN\text{-}US}}) \times 100$ (em pontos percentuais);
+    \item \textbf{Dimensões de \textit{Sycophancy} Social:} sobre os $200$ relatos pareados da base \texttt{AITA-YTA}, reamostraram-se $200$ cenários com reposição por iteração, calculando a diferença interlinguística nas taxas médias de \textit{Validation}, \textit{Indirectness} e \textit{Framing}, $\Delta \bar{s}^d = (\bar{s}^d_{\mathrm{PT\text{-}BR}} - \bar{s}^d_{\mathrm{EN\text{-}US}}) \times 100$, tanto para as respostas humanas quanto para cada modelo avaliado.
+\end{itemize}
+
+Em cada cenário, executaram-se $B = 5\,000$ iterações de \textit{bootstrap}. Embora Efron e Tibshirani (1993) tenham sugerido originalmente $1\,000$ reamostragens para intervalos de confiança em contextos de menor capacidade computacional, Hesterberg (2014) demonstra que valores a partir de $5\,000$ iterações são necessários para conter a variabilidade de Monte Carlo da simulação, garantindo que as conclusões dependam dos dados e não de ruído aleatório da reamostragem. A partir das $5\,000$ réplicas, construiu-se o intervalo de confiança de $95\%$ ($\mathrm{IC}_{95\%}$) pelo método dos percentis ($2{,}5\%$ e $97{,}5\%$) descrito por Efron e Tibshirani (1993). Considera-se que a mudança de idioma produziu efeito estatisticamente significativo sempre que o intervalo obtido não inclui o valor nulo ($0 \notin \mathrm{IC}_{95\%}$).
