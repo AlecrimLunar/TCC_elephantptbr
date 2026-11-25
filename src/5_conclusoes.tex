@@ -1,10 +1,9 @@
-\section{CONCLUSÕES E TRABALHOS FUTUROS}
+\section{Conclusões e Trabalhos Futuros}
 \label{sec:conclusao}
 
-A conclusão deve conter os principais aspectos e contribuições de forma a finalizar o trabalho apresentado. Deve-se apresentar o que era esperado do trabalho através dos objetivos inseridos inicialmente e mostrar o que foi conseguido.
+Nesta seção deve ser redigida a síntese das contribuições do artigo, retomando os objetivos propostos e resumindo os principais achados empíricos sobre a variação interlinguística da \textit{sycophancy} social e moral entre EN-US e PT-BR nos modelos avaliados (Gemini, GPT, Llama e Qwen), bem como as implicações da análise de concordância estatística ($\kappa$) à luz dos paradoxos de Feinstein e Cicchetti (1990). Em seguida, devem ser apresentadas as limitações encontradas (já redigidas na subseção abaixo) e as sugestões de trabalhos futuros.
 
-Não deve-se inserir um novo assunto na conclusão. Aqui o autor apresentará as próprias impressões sobre o trabalho efetuado.
+\subsection{Limitações do Estudo e Sugestões de Trabalhos Futuros}
+\label{sec:limitacoes}
 
-É importante também que sejam identificadas limitações e problemas que surgiram durante o desenvolvimento do trabalho e quais as consequências do mesmo.
-
-Os trabalhos futuros devem conter oportunidades de expansão do trabalho apresentado, bem como, novos projetos que puderam ser vislumbrados a partir do desenvolvimento do trabalho.
+A interpretação dos resultados interlinguísticos deste trabalho deve considerar uma limitação metodológica inerente ao desenho experimental adotado. Como a avaliação em português brasileiro (PT-BR) parte de relatos e comentários humanos submetidos a um pipeline de \textit{tradução encoberta} e localização cultural, e os escores nas três dimensões sociais (\textit{Validation}, \textit{Indirectness} e \textit{Framing}) dependem da rotulagem binária de um avaliador automatizado (\texttt{GPT-4o} atuando como \textit{LLM-as-a-Judge}) em cada língua, não é possível isolar de forma estrita a contribuição individual de três fatores potencialmente concorrentes para as variações observadas entre EN-US e PT-BR: (i) artefatos residuais do processo de tradução e localização pragmática dos textos; (ii) mudanças comportamentais genuínas induzidas pelo idioma nos modelos avaliados; e (iii) eventuais diferenças de sensibilidade ou calibração translinguística do próprio juiz automatizado ao julgar respostas e comentários em inglês e em português. Trabalhos futuros poderão desacoplar esses três componentes por meio da coleta de relatos nativos em português brasileiro e da validação cruzada com múltiplos juízes humanos e arquiteturas distintas de avaliadores automatizados.

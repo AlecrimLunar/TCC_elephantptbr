@@ -2,7 +2,7 @@ param (
     [ValidateSet(
         "all",
         "tcc",
-        "slides",
+        "artigo",
         "introducao", "1_introducao",
         "conceitos", "conceitos_gerais", "2_conceitos_gerais",
         "metodologia", "3_metodologia",
@@ -61,10 +61,9 @@ function Invoke-CompilePart {
     $WrapperPath = $WrapperFile -replace '\\', '/'
 
     $WrapperContent = @"
-\documentclass{tcc}
-\begin{document}
-\pagestyle{plain}
+\documentclass{SBCbookchapter}
 \input{dados_tcc}
+\begin{document}
 \setcounter{section}{$SectionCounter}
 \input{$PartFile}
 \end{document}
@@ -92,14 +91,7 @@ function Invoke-CompilePart {
 }
 
 switch ($Target) {
-    "all" {
-        Invoke-Compile -Name "slides" -Src "slides/main.tex" -Dest "main"
-        Invoke-Compile -Name "tcc" -Src "src/tcc.tex" -Dest "tcc"
-    }
-    "slides" {
-        Invoke-Compile -Name "slides" -Src "slides/main.tex" -Dest "main"
-    }
-    "tcc" {
+    { $_ -in @("all", "tcc", "artigo") } {
         Invoke-Compile -Name "tcc" -Src "src/tcc.tex" -Dest "tcc"
     }
     { $_ -in @("introducao", "1_introducao") } {

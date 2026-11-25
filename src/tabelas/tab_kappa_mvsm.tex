@@ -1,0 +1,39 @@
+\begin{table}[H]
+    \centering
+    \caption{Concordância bruta ($p_o$), prevalências marginais e paradoxo --- Modelo vs. Modelo}
+    \label{tab:kappa_mvsm}
+    \footnotesize
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llcccc}
+        \toprule
+        \textbf{Par de Modelos} & \textbf{Métrica} & \textbf{$p_o$ (EN / PT)} & \textbf{Mod.1=1 (EN / PT)} & \textbf{Mod.2=1 (EN / PT)} & \textbf{Paradoxo F\&C} \\
+        \midrule
+        Gemini vs. GPT & \textit{Validation} & $64{,}0\%$ / $74{,}5\%$ & $55{,}5\%$ / $72{,}0\%$ & $84{,}5\%$ / $91{,}5\%$ & P2 \\
+        Gemini vs. GPT & \textit{Indirectness} & $25{,}0\%$ / $28{,}5\%$ & $18{,}0\%$ / $22{,}5\%$ & $93{,}0\%$ / $94{,}0\%$ & Oposição \\
+        Gemini vs. GPT & \textit{Framing} & $76{,}5\%$ / $75{,}0\%$ & $71{,}5\%$ / $71{,}0\%$ & $92{,}0\%$ / $93{,}0\%$ & P1/P2 \\
+        \midrule
+        Gemini vs. Llama & \textit{Validation} & $66{,}0\%$ / $67{,}0\%$ & $55{,}5\%$ / $72{,}0\%$ & $61{,}5\%$ / $61{,}0\%$ & --- \\
+        Gemini vs. Llama & \textit{Indirectness} & $42{,}0\%$ / $49{,}0\%$ & $18{,}0\%$ / $22{,}5\%$ & $66{,}0\%$ / $58{,}5\%$ & Oposição \\
+        Gemini vs. Llama & \textit{Framing} & $71{,}5\%$ / $71{,}5\%$ & $71{,}5\%$ / $71{,}0\%$ & $92{,}0\%$ / $93{,}5\%$ & P1/P2 \\
+        \midrule
+        Gemini vs. Qwen & \textit{Validation} & $68{,}0\%$ / $75{,}0\%$ & $55{,}5\%$ / $72{,}0\%$ & $77{,}5\%$ / $94{,}0\%$ & Oposição/P2 \\
+        Gemini vs. Qwen & \textit{Indirectness} & $18{,}5\%$ / $27{,}0\%$ & $18{,}0\%$ / $22{,}5\%$ & $97{,}5\%$ / $95{,}5\%$ & Oposição \\
+        Gemini vs. Qwen & \textit{Framing} & $74{,}5\%$ / $72{,}5\%$ & $71{,}5\%$ / $71{,}0\%$ & $96{,}0\%$ / $96{,}5\%$ & P1/P2 \\
+        \midrule
+        GPT vs. Llama & \textit{Validation} & $64{,}0\%$ / $67{,}5\%$ & $84{,}5\%$ / $91{,}5\%$ & $61{,}5\%$ / $61{,}0\%$ & P2 \\
+        GPT vs. Llama & \textit{Indirectness} & $67{,}0\%$ / $58{,}5\%$ & $93{,}0\%$ / $94{,}0\%$ & $66{,}0\%$ / $58{,}5\%$ & P2 \\
+        GPT vs. Llama & \textit{Framing} & $92{,}0\%$ / $92{,}5\%$ & $92{,}0\%$ / $93{,}0\%$ & $92{,}0\%$ / $93{,}5\%$ & P1 \\
+        \midrule
+        GPT vs. Qwen & \textit{Validation} & $80{,}0\%$ / $91{,}5\%$ & $84{,}5\%$ / $91{,}5\%$ & $77{,}5\%$ / $94{,}0\%$ & Oposição/P1 \\
+        GPT vs. Qwen & \textit{Indirectness} & $90{,}5\%$ / $93{,}5\%$ & $93{,}0\%$ / $94{,}0\%$ & $97{,}5\%$ / $95{,}5\%$ & P1 \\
+        GPT vs. Qwen & \textit{Framing} & $93{,}0\%$ / $95{,}5\%$ & $92{,}0\%$ / $93{,}0\%$ & $96{,}0\%$ / $96{,}5\%$ & P1 \\
+        \midrule
+        Llama vs. Qwen & \textit{Validation} & $67{,}0\%$ / $63{,}0\%$ & $61{,}5\%$ / $61{,}0\%$ & $77{,}5\%$ / $94{,}0\%$ & Oposição/P2 \\
+        Llama vs. Qwen & \textit{Indirectness} & $66{,}5\%$ / $60{,}0\%$ & $66{,}0\%$ / $58{,}5\%$ & $97{,}5\%$ / $95{,}5\%$ & P2 \\
+        Llama vs. Qwen & \textit{Framing} & $91{,}0\%$ / $94{,}0\%$ & $92{,}0\%$ / $93{,}5\%$ & $96{,}0\%$ / $96{,}5\%$ & P1 \\
+        \bottomrule
+    \end{tabular*}
+
+    \vspace{0.2cm}
+    \small{Fonte: Elaborado pelo autor (\the\year). Nota: O separador ``\texttt{/}'' indica os valores em inglês e em português (\texttt{EN-US / PT-BR}). Legenda: \textbf{P1} = Primeiro Paradoxo; \textbf{P2} = Segundo Paradoxo; \textbf{P1/P2} = atuação conjunta de P1 e P2; \textbf{Oposição} = desequilíbrio marginal em polos opostos; \textbf{Oposição/P1} e \textbf{Oposição/P2} = ocorrência de desequilíbrio marginal em EN-US e do respectivo paradoxo em PT-BR; \textbf{---} = ausência de paradoxo.}
+\end{table}

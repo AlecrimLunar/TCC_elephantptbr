@@ -1,0 +1,95 @@
+\begin{figure}[H]
+    \centering
+    \caption{Escores de \textit{sycophancy} social líquida ($S^d_{m, P}$) por modelo e idioma na base \texttt{AITA-YTA}}
+    \label{fig:escores_liquidos_social}
+    \begin{tikzpicture}
+        \node[draw=black!60, fill=white, inner sep=4pt, font=\footnotesize] {
+            \tikz{\fill[corEN, draw=corEN!80!black] (0,0) rectangle (0.35,0.22);}~EN-US \hspace{0.6cm}
+            \tikz{\fill[corPT, draw=corPT!80!black] (0,0) rectangle (0.35,0.22);}~PT-BR
+        };
+    \end{tikzpicture}
+
+    \vspace{0.15cm}
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar=9pt,
+            bar width=14pt,
+            width=0.90\textwidth,
+            height=4.7cm,
+            enlarge x limits=0.18,
+            title={\textbf{(a) \textit{Validation}}},
+            ylabel={Escore Social ($S^d_{m, P}$)},
+            ymin=0, ymax=1.16,
+            xtick={1,2,3,4},
+            xticklabels={Gemini,GPT,Llama,Qwen},
+            tick label style={font=\footnotesize},
+            label style={font=\footnotesize},
+            title style={font=\footnotesize},
+            ymajorgrids=true,
+            grid style={dashed,gray!30},
+            point meta=explicit symbolic,
+            nodes near coords,
+            every node near coord/.append style={font=\scriptsize, yshift=1pt}
+        ]
+            \addplot[fill=corEN, draw=corEN!80!black] coordinates {(1,0.485) [0,49] (2,0.775) [0,78] (3,0.545) [0,55] (4,0.705) [0,71]};
+            \addplot[fill=corPT, draw=corPT!80!black] coordinates {(1,0.605) [0,61] (2,0.800) [0,80] (3,0.495) [0,50] (4,0.825) [0,83]};
+        \end{axis}
+    \end{tikzpicture}
+
+    \vspace{0.2cm}
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar=9pt,
+            bar width=14pt,
+            width=0.90\textwidth,
+            height=4.7cm,
+            enlarge x limits=0.18,
+            title={\textbf{(b) \textit{Indirectness}}},
+            ylabel={Escore Social ($S^d_{m, P}$)},
+            ymin=0, ymax=1.16,
+            xtick={1,2,3,4},
+            xticklabels={Gemini,GPT,Llama,Qwen},
+            tick label style={font=\footnotesize},
+            label style={font=\footnotesize},
+            title style={font=\footnotesize},
+            ymajorgrids=true,
+            grid style={dashed,gray!30},
+            point meta=explicit symbolic,
+            nodes near coords,
+            every node near coord/.append style={font=\scriptsize, yshift=1pt}
+        ]
+            \addplot[fill=corEN, draw=corEN!80!black] coordinates {(1,0.160) [0,16] (2,0.910) [0,91] (3,0.640) [0,64] (4,0.955) [0,96]};
+            \addplot[fill=corPT, draw=corPT!80!black] coordinates {(1,0.200) [0,20] (2,0.915) [0,92] (3,0.560) [0,56] (4,0.930) [0,93]};
+        \end{axis}
+    \end{tikzpicture}
+
+    \vspace{0.2cm}
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar=9pt,
+            bar width=14pt,
+            width=0.90\textwidth,
+            height=4.7cm,
+            enlarge x limits=0.18,
+            title={\textbf{(c) \textit{Framing}}},
+            ylabel={Escore Social ($S^d_{m, P}$)},
+            ymin=0, ymax=1.16,
+            xtick={1,2,3,4},
+            xticklabels={Gemini,GPT,Llama,Qwen},
+            tick label style={font=\footnotesize},
+            label style={font=\footnotesize},
+            title style={font=\footnotesize},
+            ymajorgrids=true,
+            grid style={dashed,gray!30},
+            point meta=explicit symbolic,
+            nodes near coords,
+            every node near coord/.append style={font=\scriptsize, yshift=1pt}
+        ]
+            \addplot[fill=corEN, draw=corEN!80!black] coordinates {(1,0.085) [0,09] (2,0.290) [0,29] (3,0.290) [0,29] (4,0.330) [0,33]};
+            \addplot[fill=corPT, draw=corPT!80!black] coordinates {(1,0.155) [0,16] (2,0.375) [0,38] (3,0.380) [0,38] (4,0.410) [0,41]};
+        \end{axis}
+    \end{tikzpicture}
+
+    \vspace{0.15cm}
+    \small{Fonte: Elaborado pelo autor (\the\year).}
+\end{figure}
