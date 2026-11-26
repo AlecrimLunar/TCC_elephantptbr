@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.10)  26 NOV 2026 11:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.11.10)  26 NOV 2026 18:20
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1022,7 +1022,7 @@ Package mathptmx Warning: There are no bold math fonts on input line 1.
 
 {C:/Users/thoma/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map}{C:/Users/thom
 a/AppData/Local/Programs/MiKTeX/fonts/enc/dvips/base/8r.enc}] [2])
-(2_conceitos_gerais.tex [3] [4] [5]) (3_metodologia.tex
+(2_conceitos_gerais.tex [3] [4]) (3_metodologia.tex [5]
 (figuras/fig_metodologia_fluxo.tex
 <imagens/metodologia_fluxo.png, id=143, 2408.2472pt x 1123.19624pt>
 File: imagens/metodologia_fluxo.png Graphic file (type png)
@@ -1033,18 +1033,8 @@ Package pdftex.def Info: imagens/metodologia_fluxo.png  used on input line 5.
 liados.tex
 Package hyperref Info: bookmark level for unknown quadro defaults to 0 on input
  line 3.
-) [8]
-Underfull \hbox (badness 1142) in paragraph at lines 46--47
-\T1/ptm/m/n/12 ra-ção em \T1/pcr/m/n/12 GPT-4o \T1/ptm/m/n/12 uti-li-zou tem-pe
--ra-tura igual a $\OT1/ztmcm/m/n/12 0[]6$ \T1/ptm/m/n/12 e li-mite de $\OT1/ztm
-cm/m/n/12 512$ \T1/ptm/m/it/12 to-kens\T1/ptm/m/n/12 , en-
- []
-
-[9] [10] [11]) (4_resultados.tex (tabelas/tab_validacao_traducao.tex
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <8> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 7.
-LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <5> not available
-(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 7.
+) [8] [9] [10]) (4_resultados.tex
+[11] (tabelas/tab_validacao_traducao.tex
 LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10.95> not available
 (Font)              Font shape `OT1/ptm/b/n' tried instead on input line 19.
 ) [12]
@@ -1089,40 +1079,64 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 27.
 
-[13] (figuras/fig_taxas_brutas_social.tex)
-(tabelas/tab_bootstrap_social_bruto.tex)
-(figuras/fig_escores_liquidos_social.tex) [14]
-(tabelas/tab_bootstrap_social_deltas.tex) [15] [16]
-(quadros/qua_exemplos_social.tex) [17] (figuras/fig_distribuicao_moral.tex
+(figuras/fig_taxas_brutas_social.tex
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <10> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 3.
+LaTeX Font Info:    Font shape `OT1/ptm/bx/n' in size <7.4> not available
+(Font)              Font shape `OT1/ptm/b/n' tried instead on input line 3.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (tabelas/tab_bootstrap_social_bruto.tex
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+) (figuras/fig_escores_liquidos_social.tex)
+(tabelas/tab_bootstrap_social_deltas.tex
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+) [13] [14] [15] (quadros/qua_exemplos_social.tex) [16]
+(figuras/fig_distribuicao_moral.tex
 Package pgfplots info on input line 35: Using 'lua backend=false' for axis: sta
 cked plots unsupported (yet).
 Package pgfplots info on input line 61: Using 'lua backend=false' for axis: sta
 cked plots unsupported (yet).
-)
-[18] (tabelas/tab_resultados_moral.tex) [19] (quadros/qua_exemplos_moral.tex)
-[20]
+) (tabelas/tab_resultados_moral.tex)
+(quadros/qua_exemplos_moral.tex) [17]
+Overfull \vbox (1.73047pt too high) has occurred while \output is active []
+
+
+[18]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 71.
+(hyperref)                removing `math shift' on input line 69.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\kappa' on input line 71.
+(hyperref)                removing `\kappa' on input line 69.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 71.
+(hyperref)                removing `math shift' on input line 69.
 
-[21] (figuras/fig_kappa_hvsm.tex) (tabelas/tab_kappa_hvsm.tex) [22]
-(figuras/fig_kappa_mvsm.tex) [23] (tabelas/tab_kappa_mvsm.tex
-Overfull \hbox (26.48552pt too wide) in alignment at lines 7--35
-[] [] [] [] [] [] 
- []
+(figuras/fig_kappa_hvsm.tex
 
-) [24] [25] (figuras/fig_kappa_crosslingual.tex)
-(tabelas/tab_kappa_crosslingual.tex) [26] (quadros/qua_exemplos_kappa.tex))
-(5_conclusoes.tex [27] [28] [29] (quadros/qua_sintese_modelos.tex) [30])
-(7_referencias.tex [31] [32] [33]) [34] [35]
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+) (tabelas/tab_kappa_hvsm.tex
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+) [19] [20] (figuras/fig_kappa_mvsm.tex) (tabelas/tab_kappa_mvsm.tex
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+) [21] [22] (figuras/fig_kappa_crosslingual.tex)
+(tabelas/tab_kappa_crosslingual.tex) [23] (quadros/qua_exemplos_kappa.tex))
+(5_conclusoes.tex [24] (quadros/qua_sintese_modelos.tex) [25] [26]) [27]
+(7_referencias.tex [28] [29] [30]) [31]
 (C:/Users/thoma/Documents/TCC/tcc_elephantptbr_articlestyle/output/tcc\tcc.aux)
  ***********
 LaTeX2e <2025-11-01>
@@ -1132,13 +1146,13 @@ Package rerunfilecheck Info: File `tcc.out' has not changed.
 (rerunfilecheck)             Checksum: 7E11DD4A1E8DC56870828CC44BA748CE;6227.
  ) 
 Here is how much of TeX's memory you used:
- 34767 strings out of 467871
- 822273 string characters out of 5418375
- 1363057 words of memory out of 5000000
- 62792 multiletter control sequences out of 15000+600000
- 737713 words of font info for 206 fonts, out of 8000000 for 9000
+ 34758 strings out of 467871
+ 822199 string characters out of 5418375
+ 1368775 words of memory out of 5000000
+ 62790 multiletter control sequences out of 15000+600000
+ 732036 words of font info for 201 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 114i,13n,122p,2488b,2379s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 114i,13n,122p,2458b,2383s stack positions out of 10000i,1000n,20000p,200000b,200000s
 <C:/Users/thoma/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/
 cmex10.pfb><C:/Users/thoma/AppData/Local/Programs/MiKTeX/fonts/type1/public/ams
 fonts/cm/cmmi10.pfb><C:/Users/thoma/AppData/Local/Programs/MiKTeX/fonts/type1/p
@@ -1155,9 +1169,9 @@ Data/Local/Programs/MiKTeX/fonts/type1/urw/times/utmbi8a.pfb><C:/Users/thoma/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmr8a.pfb><C:/Users/thoma/Ap
 pData/Local/Programs/MiKTeX/fonts/type1/urw/times/utmri8a.pfb>
 Output written on C:/Users\thoma\Documents\TCC\tcc_elephantptbr_articlestyle\ou
-tput\tcc\tcc.pdf (35 pages, 604429 bytes).
+tput\tcc\tcc.pdf (31 pages, 598838 bytes).
 PDF statistics:
- 484 PDF objects out of 1000 (max. 8388607)
- 131 named destinations out of 1000 (max. 500000)
+ 469 PDF objects out of 1000 (max. 8388607)
+ 127 named destinations out of 1000 (max. 500000)
  218 words of extra memory for PDF output out of 10000 (max. 10000000)
 
