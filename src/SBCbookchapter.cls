@@ -19,6 +19,8 @@
 \RequirePackage[english,brazil]{babel}
 \RequirePackage{times}
 \RequirePackage{mathptmx}
+\DeclareSymbolFont{cletters}{OML}{cmm}{m}{it}
+\DeclareMathSymbol{\kappa}{\mathord}{cletters}{"14}
 \RequirePackage{graphicx}
 \RequirePackage{indentfirst}
 \RequirePackage{float}
@@ -29,8 +31,11 @@
 \RequirePackage{xurl}
 \RequirePackage[breaklinks=true, hidelinks]{hyperref}
 \RequirePackage[labelfont=bf,textfont=bf]{caption}
+\captionsetup[table]{position=top,skip=6pt}
+\captionsetup[quadro]{position=top,skip=6pt}
+\captionsetup[figure]{position=bottom,skip=6pt}
 \RequirePackage{pgfplots}
-\pgfplotsset{compat=1.18}
+\pgfplotsset{compat=1.18, /pgf/number format/use comma}
 \usepgfplotslibrary{statistics}
 \RequirePackage{pgf-pie}
 \RequirePackage{pdfpages}

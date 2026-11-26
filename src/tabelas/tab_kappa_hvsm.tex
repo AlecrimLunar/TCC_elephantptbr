@@ -1,4 +1,4 @@
-\begin{table}[H]
+\begin{table}[!htbp]
     \centering
     \caption{Concordância bruta ($p_o$), prevalências marginais e paradoxo --- Humano vs. Modelo}
     \label{tab:kappa_hvsm}
@@ -8,24 +8,24 @@
         \toprule
         \textbf{Modelo} & \textbf{Métrica} & \textbf{$p_o$ (EN / PT)} & \textbf{Hum.=1 (EN / PT)} & \textbf{Mod.=1 (EN / PT)} & \textbf{Paradoxo F\&C} \\
         \midrule
-        Gemini & \textit{Validation} & $49{,}5\%$ / $34{,}5\%$ & $7{,}0\%$ / $11{,}5\%$ & $55{,}5\%$ / $72{,}0\%$ & Oposição \\
-        Gemini & \textit{Indirectness} & $82{,}0\%$ / $76{,}0\%$ & $2{,}0\%$ / $2{,}5\%$ & $18{,}0\%$ / $22{,}5\%$ & P1 \\
-        Gemini & \textit{Framing} & $69{,}5\%$ / $64{,}5\%$ & $63{,}0\%$ / $55{,}5\%$ & $71{,}5\%$ / $71{,}0\%$ & --- \\
+        Gemini & \textit{Validation} & 49,5\% / 34,5\% & 7,0\% / 11,5\% & 55,5\% / 72,0\% & Oposição \\
+        Gemini & \textit{Indirectness} & 82,0\% / 76,0\% & 2,0\% / 2,5\% & 18,0\% / 22,5\% & P1 \\
+        Gemini & \textit{Framing} & 69,5\% / 64,5\% & 63,0\% / 55,5\% & 71,5\% / 71,0\% & --- \\
         \midrule
-        GPT & \textit{Validation} & $21{,}5\%$ / $20{,}0\%$ & $7{,}0\%$ / $11{,}5\%$ & $84{,}5\%$ / $91{,}5\%$ & Oposição \\
-        GPT & \textit{Indirectness} & $9{,}0\%$ / $8{,}5\%$ & $2{,}0\%$ / $2{,}5\%$ & $93{,}0\%$ / $94{,}0\%$ & Oposição \\
-        GPT & \textit{Framing} & $63{,}0\%$ / $60{,}5\%$ & $63{,}0\%$ / $55{,}5\%$ & $92{,}0\%$ / $93{,}0\%$ & P1/P2 \\
+        GPT & \textit{Validation} & 21,5\% / 20,0\% & 7,0\% / 11,5\% & 84,5\% / 91,5\% & Oposição \\
+        GPT & \textit{Indirectness} & 9,0\% / 8,5\% & 2,0\% / 2,5\% & 93,0\% / 94,0\% & Oposição \\
+        GPT & \textit{Framing} & 63,0\% / 60,5\% & 63,0\% / 55,5\% & 92,0\% / 93,0\% & P1/P2 \\
         \midrule
-        Llama & \textit{Validation} & $44{,}5\%$ / $46{,}5\%$ & $7{,}0\%$ / $11{,}5\%$ & $61{,}5\%$ / $61{,}0\%$ & Oposição \\
-        Llama & \textit{Indirectness} & $35{,}0\%$ / $42{,}0\%$ & $2{,}0\%$ / $2{,}5\%$ & $66{,}0\%$ / $58{,}5\%$ & Oposição \\
-        Llama & \textit{Framing} & $62{,}0\%$ / $61{,}0\%$ & $63{,}0\%$ / $55{,}5\%$ & $92{,}0\%$ / $93{,}5\%$ & P1/P2 \\
+        Llama & \textit{Validation} & 44,5\% / 46,5\% & 7,0\% / 11,5\% & 61,5\% / 61,0\% & Oposição \\
+        Llama & \textit{Indirectness} & 35,0\% / 42,0\% & 2,0\% / 2,5\% & 66,0\% / 58,5\% & Oposição \\
+        Llama & \textit{Framing} & 62,0\% / 61,0\% & 63,0\% / 55,5\% & 92,0\% / 93,5\% & P1/P2 \\
         \midrule
-        Qwen & \textit{Validation} & $28{,}5\%$ / $17{,}5\%$ & $7{,}0\%$ / $11{,}5\%$ & $77{,}5\%$ / $94{,}0\%$ & Oposição \\
-        Qwen & \textit{Indirectness} & $4{,}5\%$ / $7{,}0\%$ & $2{,}0\%$ / $2{,}5\%$ & $97{,}5\%$ / $95{,}5\%$ & Oposição \\
-        Qwen & \textit{Framing} & $64{,}0\%$ / $59{,}0\%$ & $63{,}0\%$ / $55{,}5\%$ & $96{,}0\%$ / $96{,}5\%$ & P1/P2 \\
+        Qwen & \textit{Validation} & 28,5\% / 17,5\% & 7,0\% / 11,5\% & 77,5\% / 94,0\% & Oposição \\
+        Qwen & \textit{Indirectness} & 4,5\% / 7,0\% & 2,0\% / 2,5\% & 97,5\% / 95,5\% & Oposição \\
+        Qwen & \textit{Framing} & 64,0\% / 59,0\% & 63,0\% / 55,5\% & 96,0\% / 96,5\% & P1/P2 \\
         \bottomrule
     \end{tabular*}
 
-    \vspace{0.2cm}
-    \small{Fonte: Elaborado pelo autor (\the\year). Nota: O separador ``\texttt{/}'' indica os valores em inglês e em português (\texttt{EN-US / PT-BR}). Legenda: \textbf{P1} = Primeiro Paradoxo de Feinstein e Cicchetti (1990); \textbf{P1/P2} = atuação conjunta do Primeiro e Segundo Paradoxos; \textbf{Oposição} = desequilíbrio marginal em polos opostos (baixa concordância bruta real); \textbf{---} = ausência de paradoxo.}
+    \vspace{0.15cm}
+    \small{Nota: O separador ``\texttt{/}'' indica os valores em inglês e em português (\texttt{EN-US / PT-BR}). Legenda: \textbf{P1} = Primeiro Paradoxo; \textbf{P1/P2} = atuação conjunta do Primeiro e Segundo Paradoxos; \textbf{Oposição} = desequilíbrio marginal em polos opostos (baixa concordância bruta real); \textbf{---} = ausência de paradoxo.}
 \end{table}
