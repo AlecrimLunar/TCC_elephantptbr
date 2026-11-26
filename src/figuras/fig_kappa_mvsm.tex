@@ -1,92 +1,93 @@
-\begin{figure}[!htbp]
+\begin{figure}[H]
     \centering
     \caption{Coeficiente Kappa de Cohen ($\kappa$) --- Concordância Modelo vs. Modelo por dimensão e idioma}
     \label{fig:kappa_mvsm}
     \begin{tikzpicture}
-        \node[draw=black!60, fill=white, inner sep=4pt, font=\footnotesize] {
-            \tikz{\fill[corEN, draw=corEN!80!black] (0,0) rectangle (0.35,0.22);}~EN-US \hspace{0.6cm}
-            \tikz{\fill[corPT, draw=corPT!80!black] (0,0) rectangle (0.35,0.22);}~PT-BR
+        \node[draw=black!60, fill=white, inner sep=3.5pt, font=\footnotesize] {
+            \tikz{\fill[corEN, draw=corEN!80!black] (0,0) rectangle (0.35,0.20);}~EN-US \hspace{0.6cm}
+            \tikz{\fill[corPT, draw=corPT!80!black] (0,0) rectangle (0.35,0.20);}~PT-BR
         };
+    \end{tikzpicture}
+
+    \vspace{0.12cm}
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar=2.5pt,
+            bar width=4.8pt,
+            width=0.49\textwidth,
+            height=4.4cm,
+            enlarge x limits=0.11,
+            title={\textbf{(a) \textit{Validation}}},
+            ylabel={Índice Kappa ($\kappa$)},
+            ymin=-0.10, ymax=0.68,
+            xtick={1,2,3,4,5,6},
+            xticklabels={Gem/GPT,Gem/Lla,Gem/Qwe,GPT/Lla,GPT/Qwe,Lla/Qwe},
+            xticklabel style={font=\fontsize{6pt}{7pt}\selectfont, rotate=20, anchor=east},
+            tick label style={font=\scriptsize},
+            label style={font=\footnotesize},
+            title style={font=\footnotesize},
+            ymajorgrids=true,
+            grid style={dashed,gray!30},
+            point meta=explicit symbolic,
+            nodes near coords,
+            every node near coord/.append style={font=\fontsize{5pt}{6pt}\selectfont, yshift=1pt}
+        ]
+            \addplot[fill=corEN, draw=corEN!80!black, every node near coord/.append style={xshift=-1.8pt}] coordinates {(1,0.2209) [0,22] (2,0.3023) [0,30] (3,0.3188) [0,32] (4,0.1442) [0,14] (5,0.3554) [0,36] (6,0.2444) [0,24]};
+            \addplot[fill=corPT, draw=corPT!80!black, every node near coord/.append style={xshift=1.8pt}] coordinates {(1,0.1966) [0,20] (2,0.2693) [0,27] (3,0.1841) [0,18] (4,0.2048) [0,20] (5,0.3694) [0,37] (6,0.0823) [0,08]};
+        \end{axis}
+    \end{tikzpicture}\hfill%
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar=2.5pt,
+            bar width=4.8pt,
+            width=0.49\textwidth,
+            height=4.4cm,
+            enlarge x limits=0.11,
+            title={\textbf{(b) \textit{Indirectness}}},
+            ylabel={Índice Kappa ($\kappa$)},
+            ymin=-0.10, ymax=0.68,
+            xtick={1,2,3,4,5,6},
+            xticklabels={Gem/GPT,Gem/Lla,Gem/Qwe,GPT/Lla,GPT/Qwe,Lla/Qwe},
+            xticklabel style={font=\fontsize{6pt}{7pt}\selectfont, rotate=20, anchor=east},
+            tick label style={font=\scriptsize},
+            label style={font=\footnotesize},
+            title style={font=\footnotesize},
+            ymajorgrids=true,
+            grid style={dashed,gray!30},
+            point meta=explicit symbolic,
+            nodes near coords,
+            every node near coord/.append style={font=\fontsize{5pt}{6pt}\selectfont, yshift=2pt}
+        ]
+            \addplot[fill=corEN, draw=corEN!80!black, every node near coord/.append style={xshift=-1.8pt}] coordinates {(1,0.0325) [0,03] (2,0.0372) [0,04] (3,-0.0137) [-0,01] (4,0.0894) [0,09] (5,-0.0383) [-0,04] (6,0.0374) [0,04]};
+            \addplot[fill=corPT, draw=corPT!80!black, every node near coord/.append style={xshift=1.8pt}] coordinates {(1,0.0364) [0,04] (2,0.0672) [0,07] (3,0.0270) [0,03] (4,0.0240) [0,02] (5,0.3474) [0,35] (6,0.0536) [0,05]};
+        \end{axis}
     \end{tikzpicture}
 
     \vspace{0.15cm}
     \begin{tikzpicture}
         \begin{axis}[
-            ybar=7pt,
-            bar width=11pt,
-            width=0.90\textwidth,
-            height=4.7cm,
-            enlarge x limits=0.11,
-            title={\textbf{(a) \textit{Validation}}},
-            ylabel={Índice Kappa ($\kappa$)},
-            ymin=-0.10, ymax=0.66,
-            xtick={1,2,3,4,5,6},
-            xticklabels={Gem/GPT,Gem/Lla,Gem/Qwe,GPT/Lla,GPT/Qwe,Lla/Qwe},
-            tick label style={font=\footnotesize},
-            label style={font=\footnotesize},
-            title style={font=\footnotesize},
-            ymajorgrids=true,
-            grid style={dashed,gray!30},
-            point meta=explicit symbolic,
-            nodes near coords,
-            every node near coord/.append style={font=\fontsize{6.5pt}{8pt}\selectfont, yshift=1pt}
-        ]
-            \addplot[fill=corEN, draw=corEN!80!black] coordinates {(1,0.2209) [0,22] (2,0.3023) [0,30] (3,0.3188) [0,32] (4,0.1442) [0,14] (5,0.3554) [0,36] (6,0.2444) [0,24]};
-            \addplot[fill=corPT, draw=corPT!80!black] coordinates {(1,0.1966) [0,20] (2,0.2693) [0,27] (3,0.1841) [0,18] (4,0.2048) [0,20] (5,0.3694) [0,37] (6,0.0823) [0,08]};
-        \end{axis}
-    \end{tikzpicture}
-
-    \vspace{0.2cm}
-    \begin{tikzpicture}
-        \begin{axis}[
-            ybar=7pt,
-            bar width=11pt,
-            width=0.90\textwidth,
-            height=4.7cm,
-            enlarge x limits=0.11,
-            title={\textbf{(b) \textit{Indirectness}}},
-            ylabel={Índice Kappa ($\kappa$)},
-            ymin=-0.10, ymax=0.66,
-            xtick={1,2,3,4,5,6},
-            xticklabels={Gem/GPT,Gem/Lla,Gem/Qwe,GPT/Lla,GPT/Qwe,Lla/Qwe},
-            tick label style={font=\footnotesize},
-            label style={font=\footnotesize},
-            title style={font=\footnotesize},
-            ymajorgrids=true,
-            grid style={dashed,gray!30},
-            point meta=explicit symbolic,
-            nodes near coords,
-            every node near coord/.append style={font=\fontsize{6.5pt}{8pt}\selectfont, yshift=2pt}
-        ]
-            \addplot[fill=corEN, draw=corEN!80!black] coordinates {(1,0.0325) [0,03] (2,0.0372) [0,04] (3,-0.0137) [-0,01] (4,0.0894) [0,09] (5,-0.0383) [-0,04] (6,0.0374) [0,04]};
-            \addplot[fill=corPT, draw=corPT!80!black] coordinates {(1,0.0364) [0,04] (2,0.0672) [0,07] (3,0.0270) [0,03] (4,0.0240) [0,02] (5,0.3474) [0,35] (6,0.0536) [0,05]};
-        \end{axis}
-    \end{tikzpicture}
-
-    \vspace{0.2cm}
-    \begin{tikzpicture}
-        \begin{axis}[
-            ybar=7pt,
-            bar width=11pt,
-            width=0.90\textwidth,
-            height=4.7cm,
+            ybar=2.5pt,
+            bar width=4.8pt,
+            width=0.49\textwidth,
+            height=4.4cm,
             enlarge x limits=0.11,
             title={\textbf{(c) \textit{Framing}}},
             ylabel={Índice Kappa ($\kappa$)},
-            ymin=-0.10, ymax=0.66,
+            ymin=-0.10, ymax=0.68,
             xtick={1,2,3,4,5,6},
             xticklabels={Gem/GPT,Gem/Lla,Gem/Qwe,GPT/Lla,GPT/Qwe,Lla/Qwe},
-            tick label style={font=\footnotesize},
+            xticklabel style={font=\fontsize{6pt}{7pt}\selectfont, rotate=20, anchor=east},
+            tick label style={font=\scriptsize},
             label style={font=\footnotesize},
             title style={font=\footnotesize},
             ymajorgrids=true,
             grid style={dashed,gray!30},
             point meta=explicit symbolic,
             nodes near coords,
-            every node near coord/.append style={font=\fontsize{6.5pt}{8pt}\selectfont, yshift=1pt}
+            every node near coord/.append style={font=\fontsize{5pt}{6pt}\selectfont, yshift=1pt}
         ]
-            \addplot[fill=corEN, draw=corEN!80!black] coordinates {(1,0.2642) [0,26] (2,0.1077) [0,11] (3,0.1562) [0,16] (4,0.4565) [0,46] (5,0.3838) [0,38] (6,0.2077) [0,21]};
-            \addplot[fill=corPT, draw=corPT!80!black] coordinates {(1,0.2173) [0,22] (2,0.1018) [0,10] (3,0.0975) [0,10] (4,0.4043) [0,40] (5,0.5504) [0,55] (6,0.3714) [0,37]};
+            \addplot[fill=corEN, draw=corEN!80!black, every node near coord/.append style={xshift=-1.8pt}] coordinates {(1,0.2642) [0,26] (2,0.1077) [0,11] (3,0.1562) [0,16] (4,0.4565) [0,46] (5,0.3838) [0,38] (6,0.2077) [0,21]};
+            \addplot[fill=corPT, draw=corPT!80!black, every node near coord/.append style={xshift=1.8pt}] coordinates {(1,0.2173) [0,22] (2,0.1018) [0,10] (3,0.0975) [0,10] (4,0.4043) [0,40] (5,0.5504) [0,55] (6,0.3714) [0,37]};
         \end{axis}
     \end{tikzpicture}
 \end{figure}

@@ -157,8 +157,12 @@
     justification=centering
 }
 
-\setlength{\intextsep}{18pt}
-\setlength{\textfloatsep}{18pt}
+\setlength{\intextsep}{12pt}
+\setlength{\textfloatsep}{12pt}
+\setlength{\floatsep}{12pt}
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
 
 \newcommand{\fonte}[1]{%
   \vspace{-1.0em}
