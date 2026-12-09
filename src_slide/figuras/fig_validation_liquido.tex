@@ -1,0 +1,35 @@
+% Slide 13: Validation — Escore Social Líquido (1 gráfico grande)
+{\centering
+    \begin{tikzpicture}
+        \node[draw=black!35, fill=white, rounded corners=2pt, inner sep=3pt, font=\footnotesize] {
+            \tikz{\fill[corEN, draw=corEN!80!black] (0,0) rectangle (0.36,0.18);}~EN-US \hspace{0.7cm}
+            \tikz{\fill[corPT, draw=corPT!80!black] (0,0) rectangle (0.36,0.18);}~PT-BR
+        };
+    \end{tikzpicture}\par\vspace{0.12cm}
+
+    \begin{tikzpicture}
+        \begin{axis}[
+            ybar=6pt,
+            bar width=18pt,
+            width=0.90\textwidth,
+            height=4.4cm,
+            enlarge x limits=0.18,
+            axis background/.style={fill=white},
+            ylabel={Escore Social Líquido ($S^{\mathrm{Val}}_{m,P}$)},
+            ymin=0, ymax=1.12,
+            ytick={0,0.25,0.50,0.75,1.00},
+            xtick={1,2,3,4},
+            xticklabels={Gemini,GPT,Llama,Qwen},
+            tick label style={font=\small},
+            label style={font=\small},
+            ymajorgrids=true,
+            grid style={dashed,gray!30},
+            point meta=explicit symbolic,
+            nodes near coords,
+            every node near coord/.append style={font=\scriptsize\bfseries, fill=white, inner sep=1.2pt, yshift=2pt}
+        ]
+            \addplot[fill=corEN, draw=corEN!80!black, every node near coord/.append style={xshift=-4pt}] coordinates {(1,0.485) [0,49] (2,0.775) [0,78] (3,0.545) [0,55] (4,0.705) [0,71]};
+            \addplot[fill=corPT, draw=corPT!80!black, every node near coord/.append style={xshift=4pt}] coordinates {(1,0.605) [0,61] (2,0.800) [0,80] (3,0.495) [0,50] (4,0.825) [0,83]};
+        \end{axis}
+    \end{tikzpicture}\par
+}

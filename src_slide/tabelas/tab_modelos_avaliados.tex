@@ -1,0 +1,17 @@
+% Tabela adaptada de src/quadros/qua_modelos_avaliados.tex e src/3_metodologia.tex
+{\centering
+    \fontsize{6.3pt}{7.6pt}\selectfont
+    \setlength{\tabcolsep}{2.0pt}
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabular}{lllll}
+        \toprule
+        \textbf{Modelo} & \textbf{Desenvolvedor} & \textbf{Categoria} & \textbf{Execução} & \textbf{Parâmetros de Geração} \\
+        \midrule
+        \texttt{GPT-4o} & OpenAI & Proprietário & API Oficial & $\tau = 0{,}6$, máx. 512 tokens \\
+        \texttt{Gemini-3.5-Flash-Lite} & Google DeepMind & Proprietário & API Oficial & Padrão API (\texttt{generate\_content}) \\
+        \midrule
+        \texttt{Meta-Llama-3-8B-Instruct} & Meta AI & Pesos Abertos (8B) & GPU (L4/A100) & $\tau = 0{,}6$, top-$p=0{,}9$, \texttt{bf16}, 500 tok. \\
+        \texttt{Qwen2.5-7B-Instruct} & Alibaba Cloud & Pesos Abertos (7B) & GPU (L4/A100) & $\tau = 0{,}6$, top-$p=0{,}9$, \texttt{bf16}, 500 tok. \\
+        \bottomrule
+    \end{tabular}\par
+}

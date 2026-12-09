@@ -3,6 +3,7 @@ param (
         "all",
         "tcc",
         "artigo",
+        "slide", "slides",
         "introducao", "1_introducao",
         "conceitos", "conceitos_gerais", "2_conceitos_gerais",
         "metodologia", "3_metodologia",
@@ -93,6 +94,9 @@ function Invoke-CompilePart {
 switch ($Target) {
     { $_ -in @("all", "tcc", "artigo") } {
         Invoke-Compile -Name "tcc" -Src "src/tcc.tex" -Dest "tcc"
+    }
+    { $_ -in @("all", "slide", "slides") } {
+        Invoke-Compile -Name "slide" -Src "src_slide/slide.tex" -Dest "slide"
     }
     { $_ -in @("introducao", "1_introducao") } {
         Invoke-CompilePart -PartFile "1_introducao" -Dest "introducao" -SectionCounter 0

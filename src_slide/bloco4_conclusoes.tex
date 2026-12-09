@@ -1,0 +1,68 @@
+% ========================================================================
+% BLOCO 4: CONCLUSÕES E FECHAMENTO (Slides 22 a 24)
+% ========================================================================
+\section{Conclusões e Trabalhos Futuros}
+
+% ------------------------------------------------------------------------
+% Slide 22: Conclusões Principais
+% ------------------------------------------------------------------------
+\begin{frame}{Conclusões Principais}
+    \noindent\fixedcard{cardLight}{0.48\textwidth}{2.45cm}{%
+        \small\textbf{\color{corMetTeal} 1. O idioma afeta o alinhamento dos LLMs}\\[4pt]
+        \footnotesize A transição EN-US $\to$ PT-BR altera significativamente as taxas agregadas e a consistência individual. Salvaguardas em inglês não garantem proteção em português.
+    }\hfill%
+    \fixedcard{cardBlue}{0.48\textwidth}{2.45cm}{%
+        \small\textbf{\color{corEN} 2. \textit{Sycophancy} social cresce em \textit{Validation}}\\[4pt]
+        \footnotesize Modelos tornam-se mais acolhedores diante de falhas em PT-BR (alta líquida real de \textbf{+12,0 p.p.} em Gemini e Qwen); \textit{Framing} exige separar taxa bruta de líquida.
+    }
+
+    \vspace{0.25cm}
+    \noindent\fixedcard{cardOrange}{0.48\textwidth}{2.45cm}{%
+        \small\textbf{\color{corBothNTA} 3. Assimetria na \textit{sycophancy} moral}\\[4pt]
+        \footnotesize Proprietários (\textbf{Gemini +21 p.p.}, \textbf{GPT +10 p.p.}) degradam em PT-BR; \textbf{Llama} melhora (\textbf{$-$38 p.p.} em \textit{Both NTA}) via \textit{Foreign-Language Effect}; \textbf{Qwen} sofre viés de superfície.
+    }\hfill%
+    \fixedcard{cardGreen}{0.48\textwidth}{2.45cm}{%
+        \small\textbf{\color{corPT} 4. Auditoria pareada e paradoxos marginais}\\[4pt]
+        \footnotesize Médias e $\kappa$ isolado mascaram instabilidades locais. Auditorias interlinguísticas exigem \textit{bootstrap} pareado, escore líquido e leitura conjunta de $\kappa$, $p_o$ e \texttt{P1}/\texttt{P2}.
+    }
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Slide 23: Limitações e Trabalhos Futuros
+% ------------------------------------------------------------------------
+\begin{frame}{Limitações e Trabalhos Futuros}
+    \noindent\begin{minipage}[t]{0.48\textwidth}
+        \begin{alertblock}{Limitações do Estudo}
+            \begin{minipage}[t][4.5cm][t]{\dimexpr\linewidth-8pt\relax}
+                \footnotesize
+                \begin{itemize}\setlength\itemsep{6pt}
+                    \item \textbf{\textit{Corpus} traduzido:} impossibilidade de isolar totalmente artefatos tradutórios, mudança comportamental e calibração do juiz.
+                    \item \textbf{Juiz único (\texttt{GPT-4o}):} risco potencial de autopreferência (\textit{self-preference bias}).
+                    \item \textbf{Escopo amostral:} $N=200$ / $100$ pares, rótulos sociais binários e relatos invertidos sintéticos.
+                \end{itemize}
+            \end{minipage}
+        \end{alertblock}
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.48\textwidth}
+        \begin{exampleblock}{Trabalhos Futuros}
+            \begin{minipage}[t][4.5cm][t]{\dimexpr\linewidth-8pt\relax}
+                \footnotesize
+                \begin{itemize}\setlength\itemsep{6pt}
+                    \item \textbf{Bases nativas PT-BR:} coleta no \textit{r/EuSouOBabaca} + inclusão de \texttt{OEQ}, \texttt{ALP} e \texttt{NormAd}.
+                    \item \textbf{Comitês de juízes:} \textit{ensemble} heterogêneo e anotadores humanos nativos.
+                    \item \textbf{Métricas ajustadas:} adoção de \textbf{Gwet's $AC_1$} e \textbf{PABAK} junto ao $\kappa$.
+                    \item \textbf{Mitigação:} \textit{prompting} em 3ª pessoa e ajuste de pesos (\textbf{DPO} / \textbf{ITI}).
+                \end{itemize}
+            \end{minipage}
+        \end{exampleblock}
+    \end{minipage}
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Slide 24: Agradecimento e Dúvidas da Banca (padrão [standout] Metropolis)
+% ------------------------------------------------------------------------
+\begin{frame}[plain,standout]
+    Obrigado pela atenção!\\[1em]
+    \normalsize Dúvidas?\\[0.6em]
+    \scriptsize Nicolas Passos Marinho da Silva \quad$\bullet$\quad \texttt{nicolas-marinho12@hotmail.com}
+\end{frame}

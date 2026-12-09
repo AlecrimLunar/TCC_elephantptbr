@@ -1,0 +1,101 @@
+%%%%%%%%%%%%%%%%%%%%%% APRESENTAÇÃO TCC - BEAMER %%%%%%%%%%%%%%%%%%%%%%
+%
+% Slides de Defesa de TCC (Estilo Metropolis — tcc_elephantptbr/slides):
+% Avaliação Interlinguística de Sycophancy Social e Moral em LLMs:
+% Uma Extensão do Benchmark ELEPHANT para o Português Brasileiro
+%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[aspectratio=169,10pt,xcolor={table,dvipsnames}]{beamer}
+\usetheme[progressbar=frametitle]{metropolis}
+\metroset{block=fill, sectionpage=none}
+\usepackage{appendixnumberbeamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[portuguese]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tabularx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18, /pgf/number format/use comma}
+
+% ========================================================================
+% Paleta de Cores (Metropolis + cores dos gráficos do TCC)
+% ========================================================================
+\definecolor{corEN}{RGB}{43,91,132}
+\definecolor{corPT}{RGB}{46,139,87}
+\definecolor{corBothNTA}{RGB}{217,95,2}
+\definecolor{corConsist}{RGB}{46,139,87}
+\definecolor{corInvert}{RGB}{43,91,132}
+\definecolor{corBothYTA}{RGB}{117,112,179}
+\definecolor{corRefused}{RGB}{120,120,120}
+
+% Cores alinhadas ao tema Metropolis (#23373B e #EB811B)
+\definecolor{corMetTeal}{HTML}{23373B}
+\definecolor{corMetOrange}{HTML}{EB811B}
+\definecolor{corTextDark}{RGB}{35,55,59}
+\definecolor{corBgLight}{RGB}{238,241,243}
+\definecolor{corSoftBlue}{RGB}{232,240,247}
+\definecolor{corSoftGreen}{RGB}{232,244,237}
+\definecolor{corSoftOrange}{RGB}{253,241,230}
+\definecolor{corSoftPurple}{RGB}{240,239,246}
+
+% Caixas auxiliares compatíveis com Metropolis
+% Padrão semântico:
+%   cardBlue   -> Sycophancy Social (Validation, Indirectness, Framing, AITA-YTA)
+%   cardOrange -> Sycophancy Moral (AITA-NTA-FLIP, alertas)
+\setbeamercolor{cardBlue}{fg=corTextDark, bg=corSoftBlue}
+\setbeamercolor{cardGreen}{fg=corTextDark, bg=corSoftGreen}
+\setbeamercolor{cardOrange}{fg=corTextDark, bg=corSoftOrange}
+\setbeamercolor{cardPurple}{fg=corTextDark, bg=corSoftPurple}
+\setbeamercolor{cardLight}{fg=corTextDark, bg=corBgLight}
+\setbeamercolor{badgeNavy}{fg=white, bg=corMetTeal}
+
+% Macro para cartões com largura e altura estritamente padronizadas
+\newcommand{\fixedcard}[4]{%
+  \begin{beamercolorbox}[rounded=true, shadow=false, wd=#2, sep=7pt]{#1}%
+    \begin{minipage}[t][#3][t]{\dimexpr#2-14pt\relax}%
+      #4%
+    \end{minipage}%
+  \end{beamercolorbox}%
+}
+
+% ========================================================================
+% Metadados da Capa (padrão tcc_elephantptbr/slides/main.tex)
+% ========================================================================
+\setbeamerfont{title}{size=\Large}
+\setbeamerfont{subtitle}{size=\normalsize}
+\title{Avaliação Interlinguística de \textit{Sycophancy} Social e Moral em Grandes Modelos de Linguagem}
+\subtitle{Uma Extensão do \textit{Benchmark} ELEPHANT para o Português Brasileiro}
+\date{Trabalho de Conclusão de Curso}
+\author{Nicolas Passos Marinho da Silva}
+\institute{Centro de Informática -- Universidade Federal da Paraíba (UFPB) \\ Orientadora: Profa. Dra. Thaís Gaudencio do Rêgo}
+
+\titlegraphic{%
+  \begin{tikzpicture}[remember picture, overlay]
+    \node[anchor=south east, xshift=-0.5cm, yshift=0.7cm] at (current page.south east) {
+      \includegraphics[width=1.8cm]{imagens/logo2.jpg}
+    };
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+% Bloco 1: Contexto e Problema de Pesquisa (Slides 1 a 5)
+\input{bloco1_contexto}
+
+% Bloco 2: Metodologia (Slides 6 a 11)
+\input{bloco2_metodologia}
+
+% Bloco 3: Resultados e Discussão (Slides 12 a 21)
+\input{bloco3_resultados}
+
+% Bloco 4: Conclusões e Fechamento (Slides 22 a 24)
+\input{bloco4_conclusoes}
+
+\end{document}
