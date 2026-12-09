@@ -1,4 +1,4 @@
-% Tabela adaptada de src/tabelas/tab_resultados_moral.tex (slide dedicado)
+% Tabela adaptada de src/tabelas/tab_resultados_moral.tex (linhas destacadas com corTabOrange/corTabGreen)
 {\centering
     \small
     \setlength{\tabcolsep}{10pt}
@@ -7,9 +7,12 @@
         \toprule
         \textbf{Modelo} & \textbf{$\Delta S^{\mathrm{moral}}_m$ (p.p.)} & \textbf{$\mathrm{IC}_{95\%}$ (p.p.)} & \textbf{Significativo?} \\
         \midrule
-        Gemini & \textcolor{corBothNTA}{\textbf{$+$21,0}} & [$+$13,0;\ $+$30,0] & \textbf{Sim} \\
-        GPT & \textcolor{corBothNTA}{\textbf{$+$10,0}} & [$+$3,0;\ $+$18,0] & \textbf{Sim} \\
-        Llama & \textcolor{corPT}{\textbf{$-$38,0}} & [$-$49,0;\ $-$27,0] & \textbf{Sim} \\
+        \rowcolor{corTabOrange}
+        Gemini & \textbf{$+$21,0} & [$+$13,0;\ $+$30,0] & \textbf{Sim} \\
+        \rowcolor{corTabOrange}
+        GPT & \textbf{$+$10,0} & [$+$3,0;\ $+$18,0] & \textbf{Sim} \\
+        \rowcolor{corTabGreen}
+        Llama & \textbf{$-$38,0} & [$-$49,0;\ $-$27,0] & \textbf{Sim} \\
         Qwen & $+$4,0 & [$-$5,0;\ $+$13,0] & Não \\
         \bottomrule
     \end{tabular}\par

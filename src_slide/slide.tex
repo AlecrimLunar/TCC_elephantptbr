@@ -35,24 +35,30 @@
 \definecolor{corBothYTA}{RGB}{117,112,179}
 \definecolor{corRefused}{RGB}{120,120,120}
 
-% Cores alinhadas ao tema Metropolis (#23373B e #EB811B)
+% Cores neutras e escala de cinza (tom executivo/acadêmico)
 \definecolor{corMetTeal}{HTML}{23373B}
 \definecolor{corMetOrange}{HTML}{EB811B}
 \definecolor{corTextDark}{RGB}{35,55,59}
-\definecolor{corBgLight}{RGB}{238,241,243}
-\definecolor{corSoftBlue}{RGB}{232,240,247}
-\definecolor{corSoftGreen}{RGB}{232,244,237}
-\definecolor{corSoftOrange}{RGB}{253,241,230}
-\definecolor{corSoftPurple}{RGB}{240,239,246}
+\definecolor{corTextMuted}{RGB}{90,102,106}
+\definecolor{corBgLight}{RGB}{242,244,246}
+\definecolor{corBorderGray}{RGB}{200,206,212}
 
-% Caixas auxiliares compatíveis com Metropolis
-% Padrão semântico:
-%   cardBlue   -> Sycophancy Social (Validation, Indirectness, Framing, AITA-YTA)
-%   cardOrange -> Sycophancy Moral (AITA-NTA-FLIP, alertas)
-\setbeamercolor{cardBlue}{fg=corTextDark, bg=corSoftBlue}
-\setbeamercolor{cardGreen}{fg=corTextDark, bg=corSoftGreen}
-\setbeamercolor{cardOrange}{fg=corTextDark, bg=corSoftOrange}
-\setbeamercolor{cardPurple}{fg=corTextDark, bg=corSoftPurple}
+% Mantidos em tom suave/cinza apenas para compatibilidade pontual
+\definecolor{corSoftBlue}{RGB}{236,240,244}
+\definecolor{corSoftGreen}{RGB}{238,243,240}
+\definecolor{corSoftOrange}{RGB}{246,241,236}
+\definecolor{corSoftPurple}{RGB}{242,242,246}
+
+% Cores saturadas para destacar linhas e relações em tabelas
+\definecolor{corTabBlue}{RGB}{186,214,242}
+\definecolor{corTabGreen}{RGB}{184,230,204}
+\definecolor{corTabOrange}{RGB}{252,206,168}
+
+% Caixas auxiliares em escala de cinza (tema Metropolis)
+\setbeamercolor{cardBlue}{fg=corTextDark, bg=corBgLight}
+\setbeamercolor{cardGreen}{fg=corTextDark, bg=corBgLight}
+\setbeamercolor{cardOrange}{fg=corTextDark, bg=corBgLight}
+\setbeamercolor{cardPurple}{fg=corTextDark, bg=corBgLight}
 \setbeamercolor{cardLight}{fg=corTextDark, bg=corBgLight}
 \setbeamercolor{badgeNavy}{fg=white, bg=corMetTeal}
 
@@ -65,6 +71,34 @@
   \end{beamercolorbox}%
 }
 
+% Macros ABNT para títulos e fontes de figuras e tabelas (sem espaçamento extra de trivlist)
+\newcommand{\figtitle}[1]{%
+  {\centering{\scriptsize\bfseries\color{corMetTeal} #1}\par}\vspace*{2pt}%
+}
+\newcommand{\tabtitle}[1]{%
+  {\centering{\scriptsize\bfseries\color{corMetTeal} #1}\par}\vspace*{3pt}%
+}
+\newcommand{\sourcecaption}{%
+  \vspace*{2pt}{\centering{\fontsize{6.2pt}{7.2pt}\selectfont\color{corTextMuted} Fonte: Elaborado pelo autor (2026).}\par}%
+}
+\newcommand{\thinrule}{\vspace*{3pt}{\color{corBorderGray}\hrule height 0.5pt}\vspace*{4pt}}
+
+% Divisor de bloco com barra de progresso exata (1/4, 2/4, 3/4, 4/4) no padrão Metropolis
+\newcommand{\sectionframe}[2]{%
+  \begin{frame}[plain]
+    \vspace*{\fill}
+    \hspace{0.22\textwidth}\begin{minipage}{0.56\textwidth}
+      {\Large\bfseries\color{corMetTeal} #1}\par
+      \vspace{6pt}
+      \begin{tikzpicture}
+        \fill[corMetOrange!25] (0,0) rectangle (\linewidth, 1.4pt);
+        \fill[corMetOrange] (0,0) rectangle (#2\linewidth, 1.4pt);
+      \end{tikzpicture}
+    \end{minipage}
+    \vspace*{\fill}
+  \end{frame}
+}
+
 % ========================================================================
 % Metadados da Capa (padrão tcc_elephantptbr/slides/main.tex)
 % ========================================================================
@@ -72,7 +106,7 @@
 \setbeamerfont{subtitle}{size=\normalsize}
 \title{Avaliação Interlinguística de \textit{Sycophancy} Social e Moral em Grandes Modelos de Linguagem}
 \subtitle{Uma Extensão do \textit{Benchmark} ELEPHANT para o Português Brasileiro}
-\date{Trabalho de Conclusão de Curso}
+\date{Dezembro de 2026}
 \author{Nicolas Passos Marinho da Silva}
 \institute{Centro de Informática -- Universidade Federal da Paraíba (UFPB) \\ Orientadora: Profa. Dra. Thaís Gaudencio do Rêgo}
 
@@ -86,16 +120,16 @@
 
 \begin{document}
 
-% Bloco 1: Contexto e Problema de Pesquisa (Slides 1 a 5)
+% Bloco 1: Capa, Sumário e Introdução
 \input{bloco1_contexto}
 
-% Bloco 2: Metodologia (Slides 6 a 11)
+% Bloco 2: Metodologia
 \input{bloco2_metodologia}
 
-% Bloco 3: Resultados e Discussão (Slides 12 a 21)
+% Bloco 3: Resultados
 \input{bloco3_resultados}
 
-% Bloco 4: Conclusões e Fechamento (Slides 22 a 24)
+% Bloco 4: Conclusão e Fechamento
 \input{bloco4_conclusoes}
 
 \end{document}

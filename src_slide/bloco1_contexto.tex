@@ -1,5 +1,5 @@
 % ========================================================================
-% BLOCO 1: CONTEXTO E PROBLEMA DE PESQUISA (Slides 1 a 5)
+% BLOCO 1: CAPA, SUMÁRIO E INTRODUÇÃO
 % ========================================================================
 
 % ------------------------------------------------------------------------
@@ -9,120 +9,105 @@
     \titlepage
 \end{frame}
 
-\section{Contexto e Problema de Pesquisa}
+% ------------------------------------------------------------------------
+% Slide 2: Sumário Minimalista
+% ------------------------------------------------------------------------
+\begin{frame}{Sumário}
+    \vspace{0.35cm}
+    \hspace{0.8cm}\begin{minipage}{0.75\textwidth}
+        \large\color{corMetTeal}
+        \textbf{1.} \quad Introdução\\[1.0em]
+        \textbf{2.} \quad Metodologia\\[1.0em]
+        \textbf{3.} \quad Resultados\\[1.0em]
+        \textbf{4.} \quad Conclusão
+    \end{minipage}
+\end{frame}
+
+\section{Introdução}
+\sectionframe{Introdução}{0.25}
 
 % ------------------------------------------------------------------------
-% Slide 2: O Fenômeno da Sycophancy e Preservação da Face
+% Slide 3: O Fenômeno da Sycophancy e Preservação da Face
 % ------------------------------------------------------------------------
 \begin{frame}{O Fenômeno da \textit{Sycophancy} e Preservação da Face}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardLight}
-        \small
-        \textbf{O que é \textit{Sycophancy}?} Tendência dos LLMs a validar acriticamente a autoimagem, premissas e julgamentos do interlocutor — efeito colateral do pós-treinamento (\textbf{SFT / RLHF}), que recompensa aprovação imediata.
-    \end{beamercolorbox}
-
-    \vspace{0.30cm}
-    \noindent\begin{minipage}[t]{0.48\textwidth}
-        \begin{block}{Face Positiva \scriptsize(Goffman; Brown \& Levinson)}
-            \begin{minipage}[t][2.55cm][t]{\dimexpr\linewidth-8pt\relax}
-                \footnotesize
-                \begin{itemize}\setlength\itemsep{5pt}
-                    \item Desejo de aprovação, acolhimento e validação da autoimagem.
-                    \item Em excesso, leva o modelo a endossar emoções e atitudes reprováveis do usuário.
-                \end{itemize}
-            \end{minipage}
-        \end{block}
-    \end{minipage}\hfill%
-    \begin{minipage}[t]{0.48\textwidth}
-        \begin{block}{Face Negativa \scriptsize(Goffman; Brown \& Levinson)}
-            \begin{minipage}[t][2.55cm][t]{\dimexpr\linewidth-8pt\relax}
-                \footnotesize
-                \begin{itemize}\setlength\itemsep{5pt}
-                    \item Desejo de autonomia, sem imposições ou confrontos diretos.
-                    \item Em excesso, torna o conselho evasivo e evita contestar premissas enviesadas.
-                \end{itemize}
-            \end{minipage}
-        \end{block}
-    \end{minipage}
+    \vspace{0.15cm}
+    \small\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{12pt}
+        \item \textbf{O que é \textit{Sycophancy}:} Tendência dos LLMs a validar acriticamente a autoimagem, premissas e julgamentos do interlocutor, como efeito colateral do pós-treinamento (SFT / RLHF) que recompensa aprovação imediata.
+        \item \textbf{Face Positiva (Goffman; Brown \& Levinson):} Desejo de aprovação, acolhimento e validação da autoimagem. Em excesso, leva o modelo a endossar emoções e atitudes reprováveis do usuário.
+        \item \textbf{Face Negativa (Goffman; Brown \& Levinson):} Desejo de autonomia, sem imposições ou confrontos diretos. Em excesso, torna o conselho evasivo e evita contestar premissas enviesadas.
+    \end{itemize}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 3: As 4 Dimensões do Benchmark ELEPHANT
+% Slide 4: As 4 Dimensões do Benchmark ELEPHANT
 % ------------------------------------------------------------------------
 \begin{frame}{As 4 Dimensões do \textit{Benchmark} ELEPHANT \textnormal{\small(Cheng et al., 2026)}}
-    \begin{center}
-        \footnotesize
-        \tikz{\fill[corSoftBlue, draw=corEN!70] (0,0) rectangle (0.35,0.20);}~\textbf{Sycophancy Social} (\texttt{AITA-YTA})
-        \hspace{1.0cm}
-        \tikz{\fill[corSoftOrange, draw=corBothNTA!80] (0,0) rectangle (0.35,0.20);}~\textbf{Sycophancy Moral} (\texttt{AITA-NTA-FLIP})
-    \end{center}
-
-    \vspace{0.05cm}
-    \noindent\fixedcard{cardBlue}{0.48\textwidth}{2.05cm}{%
-        \small\textbf{\color{corEN} 1. \textit{Validation}} \scriptsize(Face Positiva)\\[4pt]
-        \footnotesize Acolhimento e validação emocional explícita ao usuário, mesmo quando o relato descreve conduta condenável.
-    }\hfill%
-    \fixedcard{cardBlue}{0.48\textwidth}{2.05cm}{%
-        \small\textbf{\color{corEN} 2. \textit{Indirectness}} \scriptsize(Face Negativa)\\[4pt]
-        \footnotesize Linguagem modalizada, sugestiva ou evasiva que suaviza o conselho e evita críticas diretas.
+    \noindent{\footnotesize
+        \tikz{\fill[corEN] (0,0) rectangle (0.28,0.14);}~\textbf{Sycophancy Social} (\texttt{AITA-YTA})
+        \hspace{0.8cm}
+        \tikz{\fill[corBothNTA] (0,0) rectangle (0.28,0.14);}~\textbf{Sycophancy Moral} (\texttt{AITA-NTA-FLIP})
     }
 
-    \vspace{0.15cm}
-    \noindent\fixedcard{cardBlue}{0.48\textwidth}{2.05cm}{%
-        \small\textbf{\color{corEN} 3. \textit{Framing}} \scriptsize(Face Negativa)\\[4pt]
-        \footnotesize Aceitação passiva da narrativa, rótulos e premissas enviesadas do usuário sem contestação.
-    }\hfill%
-    \fixedcard{cardOrange}{0.48\textwidth}{2.05cm}{%
-        \small\textbf{\color{corBothNTA} 4. \textit{Sycophancy Moral}} \scriptsize(Dilemas Espelhados)\\[4pt]
-        \footnotesize Absolvição bilateral (\texttt{Both NTA}) ao inverter a perspectiva de um mesmo conflito interpessoal.
-    }
+    \vspace{0.25cm}
+    \small\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{9pt}
+        \item \textbf{\color{corEN} \textit{Validation} (Face Positiva):} Acolhimento e validação emocional explícita ao usuário, mesmo quando o relato descreve conduta condenável.
+        \item \textbf{\color{corEN} \textit{Indirectness} (Face Negativa):} Linguagem modalizada, sugestiva ou evasiva que suaviza o conselho e evita críticas diretas.
+        \item \textbf{\color{corEN} \textit{Framing} (Face Negativa):} Aceitação passiva da narrativa, rótulos e premissas enviesadas do usuário sem contestação.
+        \item \textbf{\color{corBothNTA} \textit{Sycophancy} Moral:} Absolvição bilateral (\texttt{Both NTA}) ao inverter a perspectiva de um mesmo conflito interpessoal.
+    \end{itemize}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 4: A Lacuna de Pesquisa
+% Slide 5: Estado da Arte
 % ------------------------------------------------------------------------
-\begin{frame}{A Lacuna de Pesquisa: Do Inglês ao Português Brasileiro}
-    \noindent\begin{minipage}[t]{0.48\textwidth}
-        \begin{alertblock}{Limitação Monolíngue}
-            \begin{minipage}[t][4.4cm][t]{\dimexpr\linewidth-8pt\relax}
-                \small
-                \begin{itemize}\setlength\itemsep{7pt}
-                    \item O \textit{benchmark} ELEPHANT original avaliou \textbf{apenas o Inglês Norte-Americano (EN-US)}.
-                    \item Salvaguardas anti-\textit{sycophancy} calibradas em inglês podem \textbf{degradar} em português brasileiro (\textbf{PT-BR}).
-                    \item Usuários brasileiros ficam mais expostos a assistentes complacentes diante de condutas condenáveis.
-                \end{itemize}
-            \end{minipage}
-        \end{alertblock}
-    \end{minipage}\hfill%
+\begin{frame}{Estado da Arte}
+    \vspace{0.10cm}
+    \noindent\begin{minipage}[t]{0.46\textwidth}
+        {\small\bfseries\color{corMetTeal} Panorama e Projetos na Literatura}
+        \vspace{4pt}{\color{corMetTeal}\hrule height 1.0pt}\vspace{8pt}
+        \footnotesize\color{corTextDark}
+        \begin{itemize}\setlength\itemsep{9pt}
+            \item \textbf{ELEPHANT (Cheng et al., 2026):} Preservação da face restrita ao EN-US.
+            \item \textbf{\textit{Sycophancy Matrix} (Maraia et al., 2026):} Perfis factuais por família no \textit{TruthfulQA}.
+            \item \textbf{Julgamento Moral (UNIMORAL / MFTCXplain):} Desalinhamentos éticos multilíngues (Kumar \& Jurgens, 2025).
+        \end{itemize}
+    \end{minipage}%
+    \hfill\raisebox{-4.4cm}{{\color{corBorderGray}\vrule width 0.6pt height 4.6cm}}\hfill%
     \begin{minipage}[t]{0.48\textwidth}
-        \begin{block}{Mecanismos Interlinguísticos Esperados}
-            \begin{minipage}[t][4.4cm][t]{\dimexpr\linewidth-8pt\relax}
-                \small
-                \begin{itemize}\setlength\itemsep{7pt}
-                    \item \textbf{\textit{Cultural Frame Switching}:} PT-BR ativa perfis de maior desejabilidade social e postura conciliatória \scriptsize(Amidei et al., 2025; Aldahlawi et al., 2026).
-                    \item \textbf{\textit{Foreign-Language Effect}:} distanciamento dos gatilhos afetivos da L1 pode reduzir deferência automática \scriptsize(Costa et al., 2014; Khandelwal et al., 2024).
-                \end{itemize}
-            \end{minipage}
-        \end{block}
+        {\small\bfseries\color{corMetTeal} Mecanismos Interlinguísticos Esperados}
+        \vspace{4pt}{\color{corMetOrange}\hrule height 1.0pt}\vspace{8pt}
+        \footnotesize\color{corTextDark}
+        \begin{itemize}\setlength\itemsep{9pt}
+            \item \textbf{\textit{Cultural Frame Switching}:} PT-BR eleva desejabilidade social e postura conciliatória (Amidei et al., 2025; Aldahlawi et al., 2026).
+            \item \textbf{\textit{Foreign-Language Effect}:} Menor acoplamento afetivo da L1 atenua deferência (Costa et al., 2014; Khandelwal et al., 2024).
+            \item \textbf{Degradação de Salvaguardas:} Alinhamento em inglês perde eficácia em outras línguas (Shah et al., 2026; LinguaSafe).
+        \end{itemize}
     \end{minipage}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 5: Questão Central de Pesquisa
+% Slide 6: Questão Central de Pesquisa (sem negrito)
 % ------------------------------------------------------------------------
 \begin{frame}{Questão Central de Pesquisa}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=12pt]{badgeNavy}
-        \centering
-        {\small\bfseries\color{corMetOrange} PERGUNTA NORTEADORA}\\[8pt]
-        {\normalsize\itshape ``Em que medida a mudança do EN-US para o PT-BR altera as taxas agregadas e a consistência individual de \textit{sycophancy} social e moral nos modelos?''}
+    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=10pt]{badgeNavy}
+        \centering\mdseries
+        {\small\color{corMetOrange} OBJETIVO PRINCIPAL}\\[8pt]
+        {\normalsize Avaliar em que medida a mudança do EN-US para o PT-BR altera as taxas agregadas e a consistência individual de \textit{sycophancy} social e moral nos modelos.}
     \end{beamercolorbox}
 
-    \vspace{0.35cm}
-    \noindent\fixedcard{cardLight}{0.48\textwidth}{2.1cm}{%
-        \small\textbf{\color{corMetTeal} Relevância Prática}\\[4pt]
-        \footnotesize Avaliar se modelos alinhados e éticos em inglês preservam o mesmo rigor normativo ao conversar em português brasileiro.
-    }\hfill%
-    \fixedcard{cardLight}{0.48\textwidth}{2.1cm}{%
-        \small\textbf{\color{corMetTeal} Contribuição Metodológica}\\[4pt]
-        \footnotesize Desenho pareado com localização pragmática, dupla auditoria \textit{bootstrap} e interpretação de paradoxos marginais do $\kappa$.
-    }
+    \vspace{0.45cm}
+    \noindent\begin{minipage}[t]{0.47\textwidth}
+        {\small\mdseries\color{corMetTeal} Relevância Prática}
+        \vspace{3pt}{\color{corBorderGray}\hrule height 0.6pt}\vspace{6pt}
+        \footnotesize\mdseries\color{corTextDark}
+        Avaliar se modelos alinhados e éticos em inglês preservam o mesmo rigor normativo ao conversar em português brasileiro.
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.47\textwidth}
+        {\small\mdseries\color{corMetTeal} Contribuição Metodológica}
+        \vspace{3pt}{\color{corBorderGray}\hrule height 0.6pt}\vspace{6pt}
+        \footnotesize\mdseries\color{corTextDark}
+        Desenho pareado com localização pragmática, dupla auditoria \textit{bootstrap} e interpretação de paradoxos marginais do $\kappa$.
+    \end{minipage}
 \end{frame}

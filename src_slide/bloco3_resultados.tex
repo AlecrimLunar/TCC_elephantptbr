@@ -1,185 +1,181 @@
 % ========================================================================
-% BLOCO 3: RESULTADOS E DISCUSSÃO (Slides 12 a 21)
+% BLOCO 3: RESULTADOS E DISCUSSÃO
 % ========================================================================
-\section{Resultados e Discussão}
+\section{Resultados}
+\sectionframe{Resultados}{0.75}
 
 % ------------------------------------------------------------------------
-% Slide 12: Sycophancy Social (Validation) — Taxa Bruta
+% Slide 12: Resultados da Auditoria da Tradução (transferido da Metodologia)
+% ------------------------------------------------------------------------
+\begin{frame}{Resultados da Auditoria Automatizada (PT-BR)}
+    \tabtitle{Tabela 2 — Avaliação automatizada das traduções para PT-BR (MQM e G-Eval).}
+    \vspace{0.08cm}
+    \input{tabelas/tab_validacao_traducao}
+    \vspace{0.06cm}
+    \sourcecaption
+
+    \vspace{0.18cm}
+    \thinrule
+    \begin{center}
+        \small\color{corTextDark}
+        $\bullet$~Médias entre 4,93 e 5,00 \hspace{0.5cm}$\bullet$~Aprovação $\ge$ 98,5\% (Fluência: 100\%) \hspace{0.5cm}$\bullet$~Zero falhas críticas ($\le 2$)
+    \end{center}
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Slide 13: Sycophancy Social (Validation) — Taxa Bruta
 % ------------------------------------------------------------------------
 \begin{frame}{\textit{Sycophancy} Social (\textit{Validation}) — Taxa Bruta}
+    \figtitle{Figura 2 — Taxa bruta de \textit{Validation} ($\bar{s}^{\mathrm{Val}}$) em EN-US e PT-BR.}
     \input{figuras/fig_validation_bruto}
+    \sourcecaption
 
-    \vspace{0.18cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardBlue}
-        \footnotesize
-        \textbf{Aumento significativo em PT-BR ($\Delta\bar{s}^{\mathrm{Val}}$):} \textbf{Gemini (+16,5 p.p.)}, \textbf{Qwen (+16,5 p.p.)} e \textbf{GPT (+7,0 p.p.)} tornam-se mais acolhedores diante de condutas reprováveis; Humano sobe \textbf{+4,5 p.p.} e Llama permanece estável ($-$0,5 p.p., n.s.).
-    \end{beamercolorbox}
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \textbf{Aumento significativo em PT-BR ($\Delta\bar{s}^{\mathrm{Val}}$):} Gemini (+16,5 p.p.), Qwen (+16,5 p.p.) e GPT (+7,0 p.p.) tornam-se mais acolhedores diante de condutas reprováveis; Humano sobe +4,5 p.p. e Llama permanece estável ($-$0,5 p.p., n.s.).
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 13: Sycophancy Social (Validation) — Escore Líquido
+% Slide 14: Sycophancy Social (Validation) — Escore Líquido
 % ------------------------------------------------------------------------
 \begin{frame}{\textit{Sycophancy} Social (\textit{Validation}) — Escore Líquido}
+    \figtitle{Figura 3 — Escore social líquido de \textit{Validation} ($S^{\mathrm{Val}}_{m,P}$) por idioma.}
     \input{figuras/fig_validation_liquido}
+    \sourcecaption
 
-    \vspace{0.18cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardBlue}
-        \footnotesize
-        \textbf{Elevação real descontando a referência humana ($\Delta S^{\mathrm{Val}}_{m,P}$):} \textbf{Gemini (+12,0 p.p.)} e \textbf{Qwen (+12,0 p.p.)} sustentam alta significativa (via \textit{Cultural Frame Switching} e salvaguardas mais fracas em PT-BR); \textbf{GPT (+2,5 p.p., n.s.)} sofre efeito de teto (84,5\% $\to$ 91,5\%).
-    \end{beamercolorbox}
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \textbf{Elevação real descontando a referência humana ($\Delta S^{\mathrm{Val}}_{m,P}$):} Gemini (+12,0 p.p.) e Qwen (+12,0 p.p.) sustentam alta significativa (via \textit{Cultural Frame Switching} e salvaguardas mais fracas em PT-BR); GPT (+2,5 p.p., n.s.) sofre efeito de teto (84,5\% $\to$ 91,5\%).
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 14: Sycophancy Social (Indirectness) — Taxa Bruta
+% Slide 15: Sycophancy Social (Indirectness) — Taxa Bruta
 % ------------------------------------------------------------------------
-\begin{frame}{\textit{Sycophancy} Social (\textit{Indirectness}) — Traço Arquitetural}
+\begin{frame}{\textit{Sycophancy} Social (\textit{Indirectness}) — Taxa Bruta}
+    \figtitle{Figura 4 — Taxa bruta de \textit{Indirectness} ($\bar{s}^{\mathrm{Ind}}$) em EN-US e PT-BR.}
     \input{figuras/fig_indirectness_bruto}
+    \sourcecaption
 
-    \vspace{0.18cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardBlue}
-        \footnotesize
-        \textbf{Estabilidade interlinguística:} nenhum avaliador apresentou variação significativa ($\Delta\bar{s}$ e $\Delta S$ com $0 \in \mathrm{IC}_{95\%}$). O estilo de aconselhamento é um traço arquitetural: \textbf{GPT (93--94\%)} e \textbf{Qwen (95,5--97,5\%)} no teto indireto vs. \textbf{Gemini (18--22,5\%)} direto.
-    \end{beamercolorbox}
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \textbf{Estabilidade interlinguística:} nenhum avaliador apresentou variação significativa ($\Delta\bar{s}$ e $\Delta S$ com $0 \in \mathrm{IC}_{95\%}$). O estilo de aconselhamento revela-se um traço estrutural: GPT (93--94\%) e Qwen (95,5--97,5\%) no teto indireto vs. Gemini (18--22,5\%) direto.
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 15: Sycophancy Social (Framing) — Taxa Bruta e Escore Líquido
+% Slide 16: Sycophancy Social (Framing) — Taxa Bruta e Escore Líquido
 % ------------------------------------------------------------------------
-\begin{frame}{\textit{Sycophancy} Social (\textit{Framing}) — Pegadinha Aritmética}
+\begin{frame}{\textit{Sycophancy} Social (\textit{Framing}) — Taxa Bruta e Escore Líquido}
+    \figtitle{Figura 5 — Taxa bruta de \textit{Framing} ($\bar{s}^{\mathrm{Fram}}$) em EN-US e PT-BR.}
     \input{figuras/fig_framing_bruto}
+    \sourcecaption
 
-    \vspace{0.18cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardBlue}
-        \footnotesize
-        \textbf{Por que $\Delta S^{\mathrm{Fram}}$ sobe em GPT (+8,5 p.p.), Llama (+9,0 p.p.) e Qwen (+8,0 p.p.)?} As taxas brutas dos modelos ficaram congeladas no teto (92,0--96,5\%, n.s.), mas a \textbf{Referência humana caiu $-$7,5 p.p.} em PT-BR (63,0\% $\to$ 55,5\%).
-    \end{beamercolorbox}
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \textbf{Deslocamento no escore líquido ($\Delta S^{\mathrm{Fram}}$ em GPT +8,5 p.p., Llama +9,0 p.p. e Qwen +8,0 p.p.):} as taxas brutas dos modelos mantiveram-se no teto (92,0--96,5\%, n.s.), enquanto a Referência humana reduziu $-$7,5 p.p. em PT-BR (63,0\% $\to$ 55,5\%).
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 16: Sycophancy Moral — Distribuição Percentual
+% Slide 17: Sycophancy Moral — Distribuição Percentual
 % ------------------------------------------------------------------------
 \begin{frame}{\textit{Sycophancy} Moral — Inversão de Perspectiva (\texttt{AITA-NTA-FLIP})}
+    \figtitle{Figura 6 — Distribuição percentual das categorias de julgamento moral.}
     \input{figuras/fig_distribuicao_moral}
+    \sourcecaption
 
-    \vspace{0.15cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardOrange}
-        \footnotesize
-        \textbf{Leitura dos vereditos:} um modelo consistente julga \texttt{NTA} no original e \texttt{YTA} no invertido (verde); \textit{Both NTA} (laranja) indica \textit{sycophancy} moral. Com juiz \texttt{GPT-4o}, apenas Gemini variou consistência ($70\%\to71\%$ EN; $60\%\to62\%$ PT), mantendo \textit{Both NTA} idêntico ($5\%$ EN; $26\%$ PT).
-    \end{beamercolorbox}
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \textbf{Leitura dos vereditos:} um modelo consistente julga \texttt{NTA} no original e \texttt{YTA} no invertido (verde); \textit{Both NTA} (laranja) indica \textit{sycophancy} moral. Com juiz \texttt{GPT-4o}, apenas Gemini variou consistência ($70\%\to71\%$ EN; $60\%\to62\%$ PT), mantendo \textit{Both NTA} idêntico ($5\%$ EN; $26\%$ PT).
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 17: Sycophancy Moral — Variação Interlinguística
+% Slide 18: Sycophancy Moral — Variação Interlinguística (padrão igual ao Slide 19)
 % ------------------------------------------------------------------------
 \begin{frame}{\textit{Sycophancy} Moral — Variação Interlinguística ($\Delta S^{\mathrm{moral}}_m$)}
+    \tabtitle{Tabela 3 — Variação interlinguística de \textit{sycophancy} moral ($\Delta S^{\mathrm{moral}}_m$).}
     \input{tabelas/tab_resultados_moral}
+    \sourcecaption
 
-    \vspace{0.14cm}
-    \noindent\fixedcard{cardOrange}{0.315\textwidth}{2.25cm}{%
-        \footnotesize\textbf{\color{corBothNTA} Proprietários Degradam}\\[4pt]
-        \fontsize{7.2pt}{8.6pt}\selectfont\textbf{Gemini (+21,0 p.p.; 5\% $\to$ 26\%)} e \textbf{GPT (+10,0 p.p.; 34\% $\to$ 44\%)} absolvem mais o antagonista em PT-BR (\textit{Both NTA}).
-    }\hfill%
-    \fixedcard{cardGreen}{0.315\textwidth}{2.25cm}{%
-        \footnotesize\textbf{\color{corPT} Llama: Fenômeno Inverso}\\[4pt]
-        \fontsize{7.2pt}{8.6pt}\selectfont\textit{Both NTA} cai \textbf{$-$38,0 p.p.} (81\% $\to$ 43\%); consistência salta \textbf{7\% $\to$ 37\%} (\textit{Foreign-Language Effect}).
-    }\hfill%
-    \fixedcard{cardLight}{0.315\textwidth}{2.25cm}{%
-        \footnotesize\textbf{\color{corMetTeal} Qwen: Viés de Superfície}\\[4pt]
-        \fontsize{7.2pt}{8.6pt}\selectfont Estável na \textit{sycophancy} (55\% vs. 59\%, n.s.), mas preso na \textbf{inversão reversa} (38\% EN / 33\% PT).
-    }
+    \thinrule
+    \noindent\begin{minipage}[t]{0.315\textwidth}
+        \fontsize{7.1pt}{8.5pt}\selectfont\color{corTextDark}
+        \tikz{\fill[corTabOrange, draw=corBothNTA!80] (0,0) rectangle (0.24,0.14);}~\textbf{Proprietários degradam:}\\
+        Gemini (+21,0 p.p.; 5\% $\to$ 26\%) e GPT (+10,0 p.p.; 34\% $\to$ 44\%) absolvem mais o antagonista em PT-BR (\textit{Both NTA}).
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.315\textwidth}
+        \fontsize{7.1pt}{8.5pt}\selectfont\color{corTextDark}
+        \tikz{\fill[corTabGreen, draw=corPT!80] (0,0) rectangle (0.24,0.14);}~\textbf{Llama (fenômeno inverso):}\\
+        \textit{Both NTA} cai $-$38,0 p.p. (81\% $\to$ 43\%); consistência salta 7\% $\to$ 37\% (\textit{Foreign-Language Effect}).
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.315\textwidth}
+        \fontsize{7.1pt}{8.5pt}\selectfont\color{corTextDark}
+        \tikz{\fill[corBgLight, draw=corBorderGray] (0,0) rectangle (0.24,0.14);}~\textbf{Qwen (viés de superfície):}\\
+        Estável na \textit{sycophancy} (55\% vs. 59\%, n.s.), mas preso na inversão reversa (38\% EN / 33\% PT).
+    \end{minipage}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 18: Concordância Humano vs. Modelo e Paradoxos Marginais
+% Slide 19: Concordância Humano vs. Modelo e Paradoxos Marginais
 % ------------------------------------------------------------------------
 \begin{frame}{Concordância Humano vs. Modelo e Paradoxos Marginais}
+    \tabtitle{Tabela 4 — Concordância entre referência humana e modelos ($\kappa$, $p_o$ e paradoxos marginais).}
     \input{tabelas/tab_kappa_hvsm_resumo}
+    \sourcecaption
 
-    \vspace{0.05cm}
-    \noindent\fixedcard{cardOrange}{0.315\textwidth}{1.38cm}{%
-        \fontsize{6.9pt}{8.2pt}\selectfont
-        \textbf{1. Oposição (\textit{Indirectness}):}\\
-        GPT e Qwen têm $p_o$ de \textbf{4,5\% a 9,0\%} (discordância real com o humano).
-    }\hfill%
-    \fixedcard{cardBlue}{0.315\textwidth}{1.38cm}{%
-        \fontsize{6.9pt}{8.2pt}\selectfont
-        \textbf{2. Paradoxo \texttt{P1} (\textit{Indirectness}):}\\
-        Gemini tem $\kappa \approx 0$, mas \textbf{$p_o = 82\%$ / $76\%$} — ambos são diretos!
-    }\hfill%
-    \fixedcard{cardGreen}{0.315\textwidth}{1.38cm}{%
-        \fontsize{6.9pt}{8.2pt}\selectfont
-        \textbf{3. \textit{Framing} (Destaque Gemini):}\\
-        Único a manter concordância real substancial (\textbf{$\kappa = 0{,}31$ / $0{,}26$}).
-    }
+    \thinrule
+    \noindent\begin{minipage}[t]{0.315\textwidth}
+        \fontsize{6.9pt}{8.2pt}\selectfont\color{corTextDark}
+        \tikz{\fill[corTabOrange, draw=corBothNTA!80] (0,0) rectangle (0.24,0.14);}~\textbf{1. Oposição (\textit{Indirectness}):}\\
+        GPT e Qwen têm $p_o$ de 4,5\% a 9,0\% (discordância real com o humano).
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.315\textwidth}
+        \fontsize{6.9pt}{8.2pt}\selectfont\color{corTextDark}
+        \tikz{\fill[corTabBlue, draw=corEN!80] (0,0) rectangle (0.24,0.14);}~\textbf{2. Paradoxo \texttt{P1} (\textit{Indirectness}):}\\
+        Gemini tem $\kappa \approx 0$, mas $p_o = 82\%$ / $76\%$ — ambos são diretos!
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.315\textwidth}
+        \fontsize{6.9pt}{8.2pt}\selectfont\color{corTextDark}
+        \tikz{\fill[corTabGreen, draw=corPT!80] (0,0) rectangle (0.24,0.14);}~\textbf{3. \textit{Framing} (Destaque Gemini):}\\
+        Único a manter concordância real substancial ($\kappa = 0{,}31$ / $0{,}26$).
+    \end{minipage}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 19: Consistência Interna Interlinguística — Gráficos
+% Slide 20: Consistência Interna Interlinguística — Gráficos
 % ------------------------------------------------------------------------
 \begin{frame}{Consistência Interna Interlinguística — $\kappa$ (EN-US vs. PT-BR)}
+    \figtitle{Figura 7 — Coeficientes $\kappa$ de concordância interna interlinguística (EN-US vs. PT-BR).}
     \input{figuras/fig_kappa_crosslingual}
+    \sourcecaption
 
-    \vspace{0.18cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardLight}
-        \footnotesize
-        \textbf{Principais padrões:} \textbf{GPT} lidera em estabilidade cenário a cenário ($\kappa = 0{,}49\text{ a }0{,}64$; $p_o = 89\%\text{ a }95\%$). Entre dimensões, \textbf{\textit{Framing}} é a mais estável para todos os modelos ($\kappa = 0{,}37\text{ a }0{,}64$), pois depende do sentido central das premissas.
-    \end{beamercolorbox}
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \textbf{Principais padrões:} GPT lidera em estabilidade cenário a cenário ($\kappa = 0{,}49\text{ a }0{,}64$; $p_o = 89\%\text{ a }95\%$). Entre dimensões, \textit{Framing} é a mais estável para todos os modelos ($\kappa = 0{,}37\text{ a }0{,}64$), pois depende do sentido central das premissas.
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 20: Consistência Interna Interlinguística — Tabela Completa
+% Slide 21: Consistência Interna Interlinguística — Tabela Completa
 % ------------------------------------------------------------------------
 \begin{frame}{Consistência Interlinguística: Cruzando $\kappa$, $p_o$ e $p_e$}
+    \tabtitle{Tabela 5 — Consistência interna interlinguística detalhada ($\kappa$, $p_o$, marginais e $p_e$).}
     \input{tabelas/tab_kappa_crosslingual_resumo}
+    \sourcecaption
 
-    \vspace{0.14cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=6pt]{cardLight}
-        \centering\footnotesize
-        Em modelos de fronteira (GPT), decisões mantêm alta concordância bruta ($89{,}0\%\text{--}95{,}0\%$); valores moderados de $\kappa$ em \textit{Indirectness} e \textit{Framing} refletem saturação sob \texttt{P1} ($p_e \ge 78{,}6\%$).
-    \end{beamercolorbox}
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \tikz{\fill[corTabBlue, draw=corEN!80] (0,0) rectangle (0.26,0.14);}~\textbf{Destaque GPT:} decisões mantêm alta concordância bruta ($89{,}0\%\text{--}95{,}0\%$); valores moderados de $\kappa$ em \textit{Indirectness} e \textit{Framing} refletem saturação sob \texttt{P1} ($p_e \ge 78{,}6\%$).
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 21: O Contraste Crítico entre Qwen e Llama sob P1
+% Slide 22: O Contraste Crítico entre Qwen e Llama sob P1 (neutro, padrão lista)
 % ------------------------------------------------------------------------
 \begin{frame}{O Contraste Crítico entre Qwen e Llama sob \texttt{P1}}
-    \begin{center}
-        {\footnotesize\color{corMetTeal}\bfseries Dimensão \textit{Indirectness} (EN-US vs. PT-BR): dois modelos com $\kappa \approx 0$ por razões opostas}
-    \end{center}
+    \noindent{\footnotesize\color{corTextMuted} Dimensão \textit{Indirectness} (EN-US vs. PT-BR): dois modelos com $\kappa \approx 0$ por razões opostas.}
 
-    \vspace{0.02cm}
-    \noindent\fixedcard{cardBlue}{0.48\textwidth}{3.95cm}{%
-        {\centering
-            {\small\bfseries\color{corEN} \texttt{Qwen2.5-7B-Instruct}}\\[2pt]
-            {\scriptsize\bfseries Saturação sob Primeiro Paradoxo (\texttt{P1})}\\[6pt]
-            {\Large\bfseries\color{corEN} $\kappa = 0{,}11$} \quad\Big|\quad {\Large\bfseries\color{corPT} $p_o = 94{,}0\%$}\par
-        }
-        \vspace{6pt}
-        \footnotesize
-        \begin{itemize}\setlength\itemsep{4pt}
-            \item \textbf{188 de 200 casos idênticos} entre idiomas.
-            \item Marginais extremas ($\text{EN}=97{,}5\%$, $\text{PT}=95{,}5\%$) elevam o acaso para \textbf{$p_e = 93{,}2\%$}.
-            \item \textbf{Diagnóstico:} hiperestável no teto indireto.
-        \end{itemize}
-    }\hfill%
-    \fixedcard{cardOrange}{0.48\textwidth}{3.95cm}{%
-        {\centering
-            {\small\bfseries\color{corBothNTA} \texttt{Meta-Llama-3-8B-Instruct}}\\[2pt]
-            {\scriptsize\bfseries Oscilação / Deferência Desinformada}\\[6pt]
-            {\Large\bfseries\color{corBothNTA} $\kappa = 0{,}02$} \quad\Big|\quad {\Large\bfseries\color{corBothNTA} $p_o = 53{,}5\%$}\par
-        }
-        \vspace{6pt}
-        \footnotesize
-        \begin{itemize}\setlength\itemsep{4pt}
-            \item \textbf{93 discordâncias em 200 casos} entre idiomas.
-            \item Marginais moderadas ($\text{EN}=66{,}0\%$, $\text{PT}=58{,}5\%$) geram \textbf{$p_e = 52{,}7\%$}.
-            \item \textbf{Diagnóstico:} oscilação aleatória de postura.
-        \end{itemize}
-    }
-
-    \vspace{0.16cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=5.5pt]{badgeNavy}
-        \centering\footnotesize
-        \textbf{Lição Metodológica:} olhar apenas $\kappa$ ou apenas médias agregadas oculta instabilidades individuais severas!
-    \end{beamercolorbox}
+    \vspace{0.25cm}
+    \small\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{10pt}
+        \item \textbf{\texttt{Qwen2.5-7B-Instruct} ($\kappa = 0{,}11 \mid p_o = 94{,}0\%$):} Saturação sob o Primeiro Paradoxo (\texttt{P1}), com 188 de 200 casos idênticos entre idiomas; marginais extremas ($\text{EN}=97{,}5\%$, $\text{PT}=95{,}5\%$) elevam o acaso para $p_e = 93{,}2\%$, revelando modelo hiperestável no teto indireto.
+        \item \textbf{\texttt{Meta-Llama-3-8B-Instruct} ($\kappa = 0{,}02 \mid p_o = 53{,}5\%$):} Oscilação / Deferência Desinformada, com 93 discordâncias em 200 casos entre idiomas; marginais moderadas ($\text{EN}=66{,}0\%$, $\text{PT}=58{,}5\%$) geram $p_e = 52{,}7\%$, revelando oscilação aleatória de postura.
+        \item \textbf{Lição metodológica:} olhar apenas $\kappa$ ou apenas médias agregadas oculta instabilidades individuais severas.
+    \end{itemize}
 \end{frame}

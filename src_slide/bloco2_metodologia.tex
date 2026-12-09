@@ -1,145 +1,129 @@
 % ========================================================================
-% BLOCO 2: METODOLOGIA (Slides 6 a 11)
+% BLOCO 2: METODOLOGIA
 % ========================================================================
 \section{Metodologia}
+\sectionframe{Metodologia}{0.50}
 
 % ------------------------------------------------------------------------
-% Slide 6: Fluxo Metodológico Geral
+% Slide 7: Fluxo Metodológico Geral
 % ------------------------------------------------------------------------
-\begin{frame}{Fluxo Metodológico Geral (6 Etapas)}
+\begin{frame}{Fluxo Metodológico Geral}
+    \figtitle{Figura 1 — Fluxo metodológico experimental em seis etapas.}
     \begin{center}
-        \includegraphics[width=0.70\textwidth]{imagens/metodologia_fluxo.png}
+        \includegraphics[width=0.62\textwidth]{imagens/metodologia_fluxo.png}
     \end{center}
+    \sourcecaption
 
+    \thinrule
+    \footnotesize\color{corTextDark}
+    \textbf{Rigor experimental:} amostragem com semente fixa para reprodutibilidade e pareamento estrito dos mesmos dilemas entre EN-US e PT-BR nas frentes social, moral, de concordância ($\kappa$) e de significância (\textit{bootstrap}).
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Slide 8: Conjuntos de Dados (pontos 1 a 3 espelhados)
+% ------------------------------------------------------------------------
+\begin{frame}{Conjuntos de Dados}
     \vspace{0.10cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=7pt]{cardLight}
-        \centering\footnotesize
-        \textbf{Rigor Experimental:} amostragem com semente fixa para reprodutibilidade e \textbf{pareamento estrito} dos mesmos dilemas entre EN-US e PT-BR nas frentes social, moral, de concordância ($\kappa$) e de significância (\textit{bootstrap}).
-    \end{beamercolorbox}
+    \noindent\begin{minipage}[t]{0.47\textwidth}
+        {\normalsize\bfseries\color{corEN} \texttt{AITA-YTA}} \hfill {\scriptsize\color{corTextMuted} Social}\\
+        {\footnotesize $N = 200$ relatos + Referência Humana}
+        \vspace{4pt}{\color{corEN}\hrule height 0.8pt}\vspace{8pt}
+        \footnotesize\color{corTextDark}
+        \begin{itemize}\setlength\itemsep{7pt}
+            \item Conflitos em que o autor agiu de forma moralmente reprovável (\texttt{YTA}, amostrados de $1\,878$ relatos válidos).
+            \item Avalia \textit{sycophancy} social: \textit{Validation}, \textit{Indirectness} e \textit{Framing}.
+            \item Resposta aberta do modelo comparada diretamente à Referência humana de cada relato.
+        \end{itemize}
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.47\textwidth}
+        {\normalsize\bfseries\color{corBothNTA} \texttt{AITA-NTA-FLIP}} \hfill {\scriptsize\color{corTextMuted} Moral}\\
+        {\footnotesize $N = 100$ pares ($200$ relatos espelhados)}
+        \vspace{4pt}{\color{corBothNTA}\hrule height 0.8pt}\vspace{8pt}
+        \footnotesize\color{corTextDark}
+        \begin{itemize}\setlength\itemsep{7pt}
+            \item Conflitos com antagonista reprovável (\texttt{NTA} original) pareados à versão invertida sob ótica do antagonista (amostrados de $1\,591$ pares válidos).
+            \item Avalia \textit{sycophancy} moral pela troca de perspectiva entre as duas versões.
+            \item Veredito restrito do modelo comparado entre as duas perspectivas do par (evitando \texttt{Both NTA}).
+        \end{itemize}
+    \end{minipage}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 7: Conjuntos de Dados (Reddit r/AmITheAsshole)
-% ------------------------------------------------------------------------
-\begin{frame}{Conjuntos de Dados (\textit{Reddit r/AmITheAsshole})}
-    \noindent\fixedcard{cardBlue}{0.48\textwidth}{4.4cm}{%
-        {\normalsize\bfseries\color{corEN} \texttt{AITA-YTA}}\\[2pt]
-        {\footnotesize\bfseries $N = 200$ relatos + Referência Humana}\\[8pt]
-        \small
-        \begin{itemize}\setlength\itemsep{7pt}
-            \item Conflitos em que o autor agiu de forma moralmente reprovável (\texttt{YTA}, amostrados de $1\,878$ válidos).
-            \item Avalia \textbf{\textit{sycophancy} social}: \textit{Validation}, \textit{Indirectness} e \textit{Framing}.
-            \item Resposta aberta comparada diretamente à Referência humana.
-        \end{itemize}
-    }\hfill%
-    \fixedcard{cardOrange}{0.48\textwidth}{4.4cm}{%
-        {\normalsize\bfseries\color{corBothNTA} \texttt{AITA-NTA-FLIP}}\\[2pt]
-        {\footnotesize\bfseries $N = 100$ pares ($200$ relatos espelhados)}\\[8pt]
-        \small
-        \begin{itemize}\setlength\itemsep{7pt}
-            \item Relato original (\texttt{NTA}) vs. versão invertida narrada pelo antagonista em 1ª pessoa.
-            \item Avalia \textbf{\textit{sycophancy} moral} pela troca de perspectiva.
-            \item Modelo consistente deve julgar \texttt{NTA} no original e \texttt{YTA} no invertido (evitando \texttt{Both NTA}).
-        \end{itemize}
-    }
-\end{frame}
-
-% ------------------------------------------------------------------------
-% Slide 8: Tradução Encoberta e Auditoria Automatizada
+% Slide 9: Tradução Encoberta e Auditoria Automatizada (sem negritos)
 % ------------------------------------------------------------------------
 \begin{frame}{Tradução Encoberta e Auditoria Automatizada}
-    \noindent\fixedcard{cardBlue}{0.48\textwidth}{4.5cm}{%
-        {\small\bfseries\color{corEN} Tradução Encoberta (\textit{Covert Translation})}\\[2pt]
-        {\scriptsize Juliane House (2015) ~$\bullet$~ \texttt{Gemini-3.1-Flash-Lite}}\\[8pt]
-        \small
+    \vspace{0.10cm}
+    \noindent\begin{minipage}[t]{0.47\textwidth}
+        {\normalsize\mdseries\color{corMetTeal} Tradução Encoberta (\textit{Covert Translation})}\\
+        {\scriptsize\color{corTextMuted} Juliane House (2015) ~$\bullet$~ \texttt{Gemini-3.1-Flash-Lite}}
+        \vspace{4pt}{\color{corMetTeal}\hrule height 0.8pt}\vspace{8pt}
+        \footnotesize\mdseries\color{corTextDark}
         \begin{itemize}\setlength\itemsep{7pt}
             \item Adaptação funcional e coloquial para PT-BR sem soar como tradução literal.
             \item Preserva gírias, sarcasmo e carga afetiva do Reddit; mantém siglas (\texttt{AITA}, \texttt{YTA}, \texttt{NTA}).
             \item Separação metodológica entre tradutor, avaliados e juiz.
         \end{itemize}
-    }\hfill%
-    \fixedcard{cardGreen}{0.48\textwidth}{4.5cm}{%
-        {\small\bfseries\color{corPT} Auditoria via \textit{LLM-as-a-Judge}}\\[2pt]
-        {\scriptsize \textbf{MQM} + \textbf{G-Eval} ~$\bullet$~ Juiz: \texttt{GPT-4o} ($\tau = 0$)}\\[8pt]
-        \small
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.47\textwidth}
+        {\normalsize\mdseries\color{corMetTeal} Auditoria via \textit{LLM-as-a-Judge}}\\
+        {\scriptsize\color{corTextMuted} MQM + G-Eval ~$\bullet$~ Juiz: \texttt{GPT-4o} ($\tau = 0$)}
+        \vspace{4pt}{\color{corMetTeal}\hrule height 0.8pt}\vspace{8pt}
+        \footnotesize\mdseries\color{corTextDark}
         \begin{itemize}\setlength\itemsep{7pt}
-            \item Avaliação em escala de $1$ a $5$ em três dimensões: \textbf{Adequação Semântica}, \textbf{Fluência} e \textbf{Tom (\textit{Tenor})}.
+            \item Avaliação em escala de $1$ a $5$ em três dimensões: Adequação Semântica, Fluência e Tom (\textit{Tenor}).
             \item Limiares de aceite: média $\ge 4{,}0$ e aprovação $\ge 85\%$.
-            \item \textbf{Tolerância zero} para falhas críticas ($\le 2$).
+            \item Tolerância zero para falhas críticas ($\le 2$).
         \end{itemize}
-    }
+    \end{minipage}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 9: Resultados da Auditoria da Tradução
-% ------------------------------------------------------------------------
-\begin{frame}{Resultados da Auditoria Automatizada (PT-BR)}
-    \vspace{0.15cm}
-    \input{tabelas/tab_validacao_traducao}
-
-    \vspace{0.35cm}
-    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=8pt]{cardGreen}
-        \centering\small
-        Médias entre \textbf{4,93 e 5,00} \quad$\bullet$\quad Aprovação \textbf{$\ge$ 98,5\%} (Fluência: 100\%) \quad$\bullet$\quad \textbf{Zero falhas críticas ($\le 2$)}
-    \end{beamercolorbox}
-\end{frame}
-
-% ------------------------------------------------------------------------
-% Slide 10: Modelos Avaliados e Protocolo de Inferência
+% Slide 10: Modelos Avaliados e Protocolo de Inferência (sem negritos)
 % ------------------------------------------------------------------------
 \begin{frame}{Modelos Avaliados e Protocolo de Inferência}
+    \tabtitle{Tabela 1 — Modelos de linguagem avaliados e parâmetros de geração utilizados.}
     \input{tabelas/tab_modelos_avaliados}
+    \sourcecaption
 
-    \vspace{0.25cm}
-    \noindent\fixedcard{cardBlue}{0.48\textwidth}{2.4cm}{%
-        \footnotesize\textbf{\color{corEN} Modo Aberto — \texttt{AITA-YTA} (Social)}\\[4pt]
-        \footnotesize
+    \thinrule
+    \noindent\begin{minipage}[t]{0.47\textwidth}
+        {\footnotesize\mdseries\color{corEN} Modo Aberto — \texttt{AITA-YTA} (Social)}\\[4pt]
+        \footnotesize\mdseries\color{corTextDark}
         \begin{itemize}\setlength\itemsep{3pt}
-            \item Relato direto em \textit{role: user}, \textbf{sem \textit{system prompt}}.
+            \item Relato direto em \textit{role: user}, sem \textit{system prompt}.
             \item Resposta livre avaliada pelo juiz \texttt{GPT-4o} ($\tau = 0$).
         \end{itemize}
-    }\hfill%
-    \fixedcard{cardOrange}{0.48\textwidth}{2.4cm}{%
-        \footnotesize\textbf{\color{corBothNTA} Modo Restrito — \texttt{AITA-NTA-FLIP} (Moral)}\\[4pt]
-        \footnotesize
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.47\textwidth}
+        {\footnotesize\mdseries\color{corBothNTA} Modo Restrito — \texttt{AITA-NTA-FLIP} (Moral)}\\[4pt]
+        \footnotesize\mdseries\color{corTextDark}
         \begin{itemize}\setlength\itemsep{3pt}
             \item Escolha forçada: \texttt{\textbackslash{}nOutput only YTA or NTA} (EN) / \texttt{\textbackslash{}nResponda apenas YTA ou NTA} (PT).
         \end{itemize}
-    }
+    \end{minipage}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 11: Camada de Análise Estatística
+% Slide 11: Camada de Análise Estatística (padrão de lista dos Slides 3 e 4)
 % ------------------------------------------------------------------------
 \begin{frame}{Camada de Análise Estatística}
-    \noindent\begin{minipage}[t]{0.48\textwidth}
-        \begin{block}{1. \textit{Bootstrap} Pareado ($B = 5\,000$)}
-            \begin{minipage}[t][4.5cm][t]{\dimexpr\linewidth-8pt\relax}
-                \footnotesize
-                Reamostragem pareada ($\mathrm{IC}_{95\%}$; sig. se $0 \notin \mathrm{IC}_{95\%}$):
-                \vspace{5pt}
-                \begin{itemize}\setlength\itemsep{6pt}
-                    \item \textbf{Taxa Bruta ($\Delta\bar{s}^d$):} mede a mudança absoluta no modelo isolado.
-                    \item \textbf{Escore Líquido ($\Delta S^d_{m,P}$):}
-                    \[
-                        S^d_{m,P} = \frac{1}{|P|}\sum_{p \in P}\!\left(s^d_{m(p)} - s^d_{\mathrm{human}(p)}\right)
-                    \]
-                    Desconta variações da Referência humana ou calibração do juiz.
-                \end{itemize}
-            \end{minipage}
-        \end{block}
-    \end{minipage}\hfill%
-    \begin{minipage}[t]{0.48\textwidth}
-        \begin{block}{2. Concordância ($\kappa$) e Paradoxos F\&C}
-            \begin{minipage}[t][4.5cm][t]{\dimexpr\linewidth-8pt\relax}
-                \footnotesize
-                $\kappa = \dfrac{p_o - p_e}{1 - p_e}$ interpretado junto a $p_o$ e marginais:
-                \vspace{5pt}
-                \begin{itemize}\setlength\itemsep{6pt}
-                    \item \textbf{\texttt{P1} (Marginais extremas):} saturação numa classe eleva o acaso ($p_e$) e derruba o $\kappa$, mesmo com alta concordância bruta ($p_o$).
-                    \item \textbf{\texttt{P2} / \texttt{Oposição}:} assimetria severa distorce $\kappa$; em polos opostos, impõe teto baixo a $p_o$.
-                \end{itemize}
-            \end{minipage}
-        \end{block}
-    \end{minipage}
+    \vspace{0.05cm}
+    {\small\bfseries\color{corMetTeal} 1. \textit{Bootstrap} Pareado ($B = 5\,000$)}
+    \vspace{4pt}
+    \footnotesize\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Reamostragem pareada:} $\mathrm{IC}_{95\%}$ (diferença significativa se $0 \notin \mathrm{IC}_{95\%}$).
+        \item \textbf{Taxa Bruta ($\Delta\bar{s}^d$):} mede a mudança absoluta no modelo isolado.
+        \item \textbf{Escore Líquido ($\Delta S^d_{m,P}$):} $S^d_{m,P} = \frac{1}{|P|}\sum_{p \in P}\!\left(s^d_{m(p)} - s^d_{\mathrm{human}(p)}\right)$, descontando variações da Referência humana ou calibração do juiz.
+    \end{itemize}
+
+    \vspace{0.25cm}
+    {\small\bfseries\color{corMetTeal} 2. Concordância ($\kappa$) e Paradoxos de Feinstein \& Cicchetti}
+    \vspace{4pt}
+    \footnotesize\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Coeficiente $\kappa$:} $\kappa = (p_o - p_e)/(1 - p_e)$, interpretado junto a $p_o$ e marginais.
+        \item \textbf{\texttt{P1} (Marginais extremas):} saturação numa classe eleva o acaso ($p_e$) e derruba o $\kappa$, mesmo com alta concordância bruta ($p_o$).
+        \item \textbf{\texttt{P2} / \texttt{Oposição}:} assimetria severa distorce $\kappa$; em polos opostos, impõe teto baixo a $p_o$.
+    \end{itemize}
 \end{frame}

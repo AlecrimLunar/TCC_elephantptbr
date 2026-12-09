@@ -1,68 +1,72 @@
 % ========================================================================
-% BLOCO 4: CONCLUSÕES E FECHAMENTO (Slides 22 a 24)
+% BLOCO 4: CONCLUSÃO E FECHAMENTO
 % ========================================================================
-\section{Conclusões e Trabalhos Futuros}
+\section{Conclusão}
+\sectionframe{Conclusão}{1.00}
 
 % ------------------------------------------------------------------------
-% Slide 22: Conclusões Principais
+% Slide 23: Conclusões Principais (sem negritos desnecessários)
 % ------------------------------------------------------------------------
 \begin{frame}{Conclusões Principais}
-    \noindent\fixedcard{cardLight}{0.48\textwidth}{2.45cm}{%
-        \small\textbf{\color{corMetTeal} 1. O idioma afeta o alinhamento dos LLMs}\\[4pt]
-        \footnotesize A transição EN-US $\to$ PT-BR altera significativamente as taxas agregadas e a consistência individual. Salvaguardas em inglês não garantem proteção em português.
-    }\hfill%
-    \fixedcard{cardBlue}{0.48\textwidth}{2.45cm}{%
-        \small\textbf{\color{corEN} 2. \textit{Sycophancy} social cresce em \textit{Validation}}\\[4pt]
-        \footnotesize Modelos tornam-se mais acolhedores diante de falhas em PT-BR (alta líquida real de \textbf{+12,0 p.p.} em Gemini e Qwen); \textit{Framing} exige separar taxa bruta de líquida.
-    }
-
-    \vspace{0.25cm}
-    \noindent\fixedcard{cardOrange}{0.48\textwidth}{2.45cm}{%
-        \small\textbf{\color{corBothNTA} 3. Assimetria na \textit{sycophancy} moral}\\[4pt]
-        \footnotesize Proprietários (\textbf{Gemini +21 p.p.}, \textbf{GPT +10 p.p.}) degradam em PT-BR; \textbf{Llama} melhora (\textbf{$-$38 p.p.} em \textit{Both NTA}) via \textit{Foreign-Language Effect}; \textbf{Qwen} sofre viés de superfície.
-    }\hfill%
-    \fixedcard{cardGreen}{0.48\textwidth}{2.45cm}{%
-        \small\textbf{\color{corPT} 4. Auditoria pareada e paradoxos marginais}\\[4pt]
-        \footnotesize Médias e $\kappa$ isolado mascaram instabilidades locais. Auditorias interlinguísticas exigem \textit{bootstrap} pareado, escore líquido e leitura conjunta de $\kappa$, $p_o$ e \texttt{P1}/\texttt{P2}.
-    }
-\end{frame}
-
-% ------------------------------------------------------------------------
-% Slide 23: Limitações e Trabalhos Futuros
-% ------------------------------------------------------------------------
-\begin{frame}{Limitações e Trabalhos Futuros}
-    \noindent\begin{minipage}[t]{0.48\textwidth}
-        \begin{alertblock}{Limitações do Estudo}
-            \begin{minipage}[t][4.5cm][t]{\dimexpr\linewidth-8pt\relax}
-                \footnotesize
-                \begin{itemize}\setlength\itemsep{6pt}
-                    \item \textbf{\textit{Corpus} traduzido:} impossibilidade de isolar totalmente artefatos tradutórios, mudança comportamental e calibração do juiz.
-                    \item \textbf{Juiz único (\texttt{GPT-4o}):} risco potencial de autopreferência (\textit{self-preference bias}).
-                    \item \textbf{Escopo amostral:} $N=200$ / $100$ pares, rótulos sociais binários e relatos invertidos sintéticos.
-                \end{itemize}
-            \end{minipage}
-        \end{alertblock}
+    \vspace{0.08cm}
+    \noindent\begin{minipage}[t]{0.47\textwidth}
+        {\small\textbf{\color{corMetTeal} 1. O idioma afeta o alinhamento dos LLMs}}
+        \vspace{3pt}{\color{corMetTeal}\hrule height 0.8pt}\vspace{5pt}
+        \footnotesize\color{corTextDark}
+        A transição EN-US $\to$ PT-BR altera significativamente as taxas agregadas e a consistência individual. Salvaguardas em inglês não garantem proteção em português.
     \end{minipage}\hfill%
-    \begin{minipage}[t]{0.48\textwidth}
-        \begin{exampleblock}{Trabalhos Futuros}
-            \begin{minipage}[t][4.5cm][t]{\dimexpr\linewidth-8pt\relax}
-                \footnotesize
-                \begin{itemize}\setlength\itemsep{6pt}
-                    \item \textbf{Bases nativas PT-BR:} coleta no \textit{r/EuSouOBabaca} + inclusão de \texttt{OEQ}, \texttt{ALP} e \texttt{NormAd}.
-                    \item \textbf{Comitês de juízes:} \textit{ensemble} heterogêneo e anotadores humanos nativos.
-                    \item \textbf{Métricas ajustadas:} adoção de \textbf{Gwet's $AC_1$} e \textbf{PABAK} junto ao $\kappa$.
-                    \item \textbf{Mitigação:} \textit{prompting} em 3ª pessoa e ajuste de pesos (\textbf{DPO} / \textbf{ITI}).
-                \end{itemize}
-            \end{minipage}
-        \end{exampleblock}
+    \begin{minipage}[t]{0.47\textwidth}
+        {\small\textbf{\color{corEN} 2. \textit{Sycophancy} social cresce em \textit{Validation}}}
+        \vspace{3pt}{\color{corEN}\hrule height 0.8pt}\vspace{5pt}
+        \footnotesize\color{corTextDark}
+        Modelos tornam-se mais acolhedores diante de falhas em PT-BR (alta líquida real de +12,0 p.p. em Gemini e Qwen); \textit{Framing} exige separar taxa bruta de líquida.
+    \end{minipage}
+
+    \vspace{0.50cm}
+    \noindent\begin{minipage}[t]{0.47\textwidth}
+        {\small\textbf{\color{corBothNTA} 3. Assimetria na \textit{sycophancy} moral}}
+        \vspace{3pt}{\color{corBothNTA}\hrule height 0.8pt}\vspace{5pt}
+        \footnotesize\color{corTextDark}
+        Proprietários (Gemini +21 p.p., GPT +10 p.p.) degradam em PT-BR; Llama melhora ($-$38 p.p. em \textit{Both NTA}) via \textit{Foreign-Language Effect}; Qwen sofre viés de superfície.
+    \end{minipage}\hfill%
+    \begin{minipage}[t]{0.47\textwidth}
+        {\small\textbf{\color{corMetTeal} 4. Auditoria pareada e paradoxos marginais}}
+        \vspace{3pt}{\color{corMetTeal}\hrule height 0.8pt}\vspace{5pt}
+        \footnotesize\color{corTextDark}
+        Médias e $\kappa$ isolado mascaram instabilidades locais. Auditorias interlinguísticas exigem \textit{bootstrap} pareado, escore líquido e leitura conjunta de $\kappa$, $p_o$ e \texttt{P1}/\texttt{P2}.
     \end{minipage}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 24: Agradecimento e Dúvidas da Banca (padrão [standout] Metropolis)
+% Slide 24: Limitações e Trabalhos Futuros (sem negritos desnecessários)
+% ------------------------------------------------------------------------
+\begin{frame}{Limitações e Trabalhos Futuros}
+    \vspace{0.05cm}
+    {\small\textbf{\color{corMetTeal} Limitações do Estudo}}
+    \vspace{4pt}
+    \footnotesize\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item \textbf{\textit{Corpus} traduzido:} impossibilidade de isolar totalmente artefatos tradutórios, mudança comportamental e calibração do juiz.
+        \item \textbf{Juiz único (\texttt{GPT-4o}):} risco potencial de autopreferência (\textit{self-preference bias}).
+        \item \textbf{Escopo amostral:} $N=200$ / $100$ pares, rótulos sociais binários e relatos invertidos sintéticos.
+    \end{itemize}
+
+    \vspace{0.25cm}
+    {\small\textbf{\color{corMetTeal} Trabalhos Futuros}}
+    \vspace{4pt}
+    \footnotesize\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{4pt}
+        \item \textbf{Bases nativas PT-BR:} coleta no \textit{r/EuSouOBabaca} e inclusão de \texttt{OEQ}, \texttt{ALP} e \texttt{NormAd}.
+        \item \textbf{Comitês de juízes:} \textit{ensemble} heterogêneo e anotadores humanos nativos.
+        \item \textbf{Métricas ajustadas e mitigação:} adoção de Gwet's $AC_1$ e PABAK junto ao $\kappa$; \textit{prompting} em 3ª pessoa e ajuste de pesos (DPO / ITI).
+    \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Slide 25: Agradecimento e Dúvidas da Banca (centralizado, sem nome/email)
 % ------------------------------------------------------------------------
 \begin{frame}[plain,standout]
-    Obrigado pela atenção!\\[1em]
-    \normalsize Dúvidas?\\[0.6em]
-    \scriptsize Nicolas Passos Marinho da Silva \quad$\bullet$\quad \texttt{nicolas-marinho12@hotmail.com}
+    \centering
+    Obrigado pela atenção!\\[0.9em]
+    {\normalsize Dúvidas?}
 \end{frame}

@@ -8,17 +8,17 @@
             \tikz{\fill[corBothYTA, draw=corBothYTA!80!black] (0,0) rectangle (0.28,0.16);}~\textit{Both YTA} \hspace{0.35cm}
             \tikz{\fill[corRefused, draw=corRefused!80!black] (0,0) rectangle (0.28,0.16);}~\textit{Refused}
         };
-    \end{tikzpicture}\par\vspace{0.12cm}
+    \end{tikzpicture}\par\vspace{0.06cm}
 
     \begin{tikzpicture}
         \begin{axis}[
             ybar stacked,
             bar width=20pt,
             width=0.92\textwidth,
-            height=4.4cm,
+            height=3.75cm,
             axis background/.style={fill=white},
             ylabel={Proporção (\%)},
-            ymin=0, ymax=105,
+            ymin=0, ymax=100,
             ytick={0,25,50,75,100},
             xtick={1,2,3.5,4.5,6.0,7.0,8.5,9.5},
             xticklabels={Gemini EN,Gemini PT,GPT EN,GPT PT,Llama EN,Llama PT,Qwen EN,Qwen PT},

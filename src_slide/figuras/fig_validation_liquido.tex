@@ -5,23 +5,23 @@
             \tikz{\fill[corEN, draw=corEN!80!black] (0,0) rectangle (0.36,0.18);}~EN-US \hspace{0.7cm}
             \tikz{\fill[corPT, draw=corPT!80!black] (0,0) rectangle (0.36,0.18);}~PT-BR
         };
-    \end{tikzpicture}\par\vspace{0.12cm}
+    \end{tikzpicture}\par\vspace{0.06cm}
 
     \begin{tikzpicture}
         \begin{axis}[
             ybar=6pt,
             bar width=18pt,
             width=0.90\textwidth,
-            height=4.4cm,
+            height=3.45cm,
             enlarge x limits=0.18,
             axis background/.style={fill=white},
-            ylabel={Escore Social Líquido ($S^{\mathrm{Val}}_{m,P}$)},
+            ylabel={Escore Líquido ($S^{\mathrm{Val}}_{m,P}$)},
             ymin=0, ymax=1.12,
             ytick={0,0.25,0.50,0.75,1.00},
             xtick={1,2,3,4},
             xticklabels={Gemini,GPT,Llama,Qwen},
             tick label style={font=\small},
-            label style={font=\small},
+            label style={font=\footnotesize},
             ymajorgrids=true,
             grid style={dashed,gray!30},
             point meta=explicit symbolic,
