@@ -1,0 +1,54 @@
+% ========================================================================
+% BLOCO 5: SLIDES DE APOIO PARA ARGUIÇÃO (APÊNDICE A1 A A3)
+% ========================================================================
+
+% ------------------------------------------------------------------------
+% Apoio 1: Critérios e exemplos da auditoria de tradução
+% ------------------------------------------------------------------------
+\begin{frame}{Apoio 1: Critérios e Exemplos da Auditoria de Tradução}
+    \tabtitle{Tabela A1: Validação automatizada das traduções para PT-BR (MQM e G-Eval).}
+    \input{tabelas/tab_validacao_traducao}
+    \vspace{0.05cm}
+    \tabtitle{Quadro A1: Exemplos qualitativos da localização cultural (Quadro 3 do artigo).}
+    \input{tabelas/qua_traducao_apoio}
+    \sourcecaption
+
+    \vspace{0.03cm}
+    \fontsize{6.2pt}{7.2pt}\selectfont\color{corTextDark}
+    \textbf{Critérios (Juiz \texttt{GPT-4o}, $\tau=0$, escala 1--5):} Adequação Semântica, Fluência e Tom (\textit{Tenor}); aceite exige média $\ge 4{,}0$, aprovação $\ge 85\%$ e zero falhas críticas ($\le 2$).
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Apoio 2: Tabelas completas com intervalos de confiança (IC95%)
+% ------------------------------------------------------------------------
+\begin{frame}{Apoio 2: Tabelas Completas com Intervalos de Confiança}
+    \tabtitle{Tabela A2: Taxas brutas, escores líquidos sociais (\texttt{AITA-YTA}) e \textit{sycophancy} moral com $\mathrm{IC}_{95\%}$.}
+    \input{tabelas/tab_completo_ic}
+    \vspace{0.06cm}
+    \begin{center}
+        \fontsize{5.6pt}{6.6pt}\selectfont
+        \textbf{Moral (\texttt{AITA-NTA-FLIP}, $\Delta S^{\mathrm{moral}}$):}
+        \texttt{Gemini:} $5\% \to 26\%$ (\textbf{+21,0} [+13,0; +30,0], Sim) \quad|\quad
+        \texttt{GPT-4o:} $34\% \to 44\%$ (\textbf{+10,0} [+3,0; +18,0], Sim) \quad|\quad
+        \texttt{Llama:} $81\% \to 43\%$ (\textbf{$-$38,0} [$-$49,0; $-$27,0], Sim) \quad|\quad
+        \texttt{Qwen:} $55\% \to 59\%$ (+4,0 [$-$5,0; +13,0], Não).
+    \end{center}
+    \sourcecaption
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Apoio 3: Tabela 2 x 2 do Qwen em Indirectness para explicar o Kappa
+% ------------------------------------------------------------------------
+\begin{frame}{Apoio 3: Matriz $2 \times 2$ do \texttt{Qwen} em \textit{Indirectness}}
+    \tabtitle{Tabela A3: Matriz de contingência interlinguística do \texttt{Qwen2.5-7B-Instruct} em \textit{Indirectness} ($N = 200$).}
+    \input{tabelas/tab_qwen_2x2}
+    \sourcecaption
+
+    \vspace{0.20cm}
+    \fontsize{7.4pt}{9.2pt}\selectfont\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Concordância bruta observada:} $p_o = \dfrac{187 + 1}{200} = \dfrac{188}{200} = \mathbf{94{,}0\%}$.
+        \item \textbf{Concordância esperada pelas marginais:} $p_e = (0{,}975 \times 0{,}955) + (0{,}025 \times 0{,}045) = 0{,}9311 + 0{,}0011 = \mathbf{93{,}2\%}$.
+        \item \textbf{Paradoxo de Feinstein \& Cicchetti (\texttt{P1}):} $\kappa = \dfrac{p_o - p_e}{1 - p_e} = \dfrac{0{,}940 - 0{,}932}{1 - 0{,}932} \approx \mathbf{0{,}11}$ (a saturação no teto comprime $1 - p_e$ e derruba $\kappa$ mesmo com $94\%$ de acordo).
+    \end{itemize}
+\end{frame}

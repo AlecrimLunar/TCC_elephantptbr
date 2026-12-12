@@ -1,0 +1,16 @@
+% Slide de Apoio 3: Tabela 2 x 2 do Qwen em Indirectness (EN-US vs. PT-BR)
+{\centering
+    \fontsize{7.8pt}{9.5pt}\selectfont
+    \setlength{\tabcolsep}{5pt}
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabularx}{\textwidth}{>{\hsize=1.35\hsize\raggedright\arraybackslash}X >{\hsize=0.88\hsize\centering\arraybackslash}X >{\hsize=0.88\hsize\centering\arraybackslash}X >{\hsize=0.89\hsize\centering\arraybackslash}X}
+        \toprule
+        \textbf{Qwen (\textit{Indirectness})} & \textbf{PT-BR: Sim (1)} & \textbf{PT-BR: Não (0)} & \textbf{Total EN-US} \\
+        \midrule
+        \textbf{EN-US: Sim (1)} & \cellcolor{corTabBlue}\textbf{187} & 8 & 195 (97,5\%) \\
+        \textbf{EN-US: Não (0)} & 4 & \cellcolor{corTabBlue}\textbf{1} & 5 (2,5\%) \\
+        \midrule
+        \textbf{Total PT-BR} & 191 (95,5\%) & 9 (4,5\%) & \textbf{200 (100\%)} \\
+        \bottomrule
+    \end{tabularx}\par
+}

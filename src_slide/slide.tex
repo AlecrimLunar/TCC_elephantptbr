@@ -43,35 +43,16 @@
 \definecolor{corBgLight}{RGB}{242,244,246}
 \definecolor{corBorderGray}{RGB}{200,206,212}
 
-% Mantidos em tom suave/cinza apenas para compatibilidade pontual
-\definecolor{corSoftBlue}{RGB}{236,240,244}
-\definecolor{corSoftGreen}{RGB}{238,243,240}
-\definecolor{corSoftOrange}{RGB}{246,241,236}
-\definecolor{corSoftPurple}{RGB}{242,242,246}
-
 % Cores saturadas para destacar linhas e relações em tabelas
 \definecolor{corTabBlue}{RGB}{186,214,242}
 \definecolor{corTabGreen}{RGB}{184,230,204}
 \definecolor{corTabOrange}{RGB}{252,206,168}
 
 % Caixas auxiliares em escala de cinza (tema Metropolis)
-\setbeamercolor{cardBlue}{fg=corTextDark, bg=corBgLight}
-\setbeamercolor{cardGreen}{fg=corTextDark, bg=corBgLight}
-\setbeamercolor{cardOrange}{fg=corTextDark, bg=corBgLight}
-\setbeamercolor{cardPurple}{fg=corTextDark, bg=corBgLight}
 \setbeamercolor{cardLight}{fg=corTextDark, bg=corBgLight}
 \setbeamercolor{badgeNavy}{fg=white, bg=corMetTeal}
 
-% Macro para cartões com largura e altura estritamente padronizadas
-\newcommand{\fixedcard}[4]{%
-  \begin{beamercolorbox}[rounded=true, shadow=false, wd=#2, sep=7pt]{#1}%
-    \begin{minipage}[t][#3][t]{\dimexpr#2-14pt\relax}%
-      #4%
-    \end{minipage}%
-  \end{beamercolorbox}%
-}
-
-% Macros ABNT para títulos e fontes de figuras e tabelas (sem espaçamento extra de trivlist)
+% Macros ABNT para títulos e fontes de figuras, tabelas e quadros
 \newcommand{\figtitle}[1]{%
   {\centering{\scriptsize\bfseries\color{corMetTeal} #1}\par}\vspace*{2pt}%
 }
@@ -81,31 +62,14 @@
 \newcommand{\sourcecaption}{%
   \vspace*{2pt}{\centering{\fontsize{6.2pt}{7.2pt}\selectfont\color{corTextMuted} Fonte: Elaborado pelo autor (2026).}\par}%
 }
-\newcommand{\thinrule}{\vspace*{3pt}{\color{corBorderGray}\hrule height 0.5pt}\vspace*{4pt}}
-
-% Divisor de bloco com barra de progresso exata (1/4, 2/4, 3/4, 4/4) no padrão Metropolis
-\newcommand{\sectionframe}[2]{%
-  \begin{frame}[plain]
-    \vspace*{\fill}
-    \hspace{0.22\textwidth}\begin{minipage}{0.56\textwidth}
-      {\Large\bfseries\color{corMetTeal} #1}\par
-      \vspace{6pt}
-      \begin{tikzpicture}
-        \fill[corMetOrange!25] (0,0) rectangle (\linewidth, 1.4pt);
-        \fill[corMetOrange] (0,0) rectangle (#2\linewidth, 1.4pt);
-      \end{tikzpicture}
-    \end{minipage}
-    \vspace*{\fill}
-  \end{frame}
-}
+\newcommand{\thinrule}{\vspace*{5pt}}
 
 % ========================================================================
-% Metadados da Capa (padrão tcc_elephantptbr/slides/main.tex)
+% Metadados da Capa
 % ========================================================================
 \setbeamerfont{title}{size=\Large}
 \setbeamerfont{subtitle}{size=\normalsize}
-\title{Avaliação Interlinguística de \textit{Sycophancy} Social e Moral em Grandes Modelos de Linguagem}
-\subtitle{Uma Extensão do \textit{Benchmark} ELEPHANT para o Português Brasileiro}
+\title{Avaliação Interlinguística de \textit{Sycophancy} Social e Moral em Grandes Modelos de Linguagem: Uma Extensão do \textit{Benchmark} ELEPHANT para o Português Brasileiro}
 \date{Dezembro de 2026}
 \author{Nicolas Passos Marinho da Silva}
 \institute{Centro de Informática -- Universidade Federal da Paraíba (UFPB) \\ Orientadora: Profa. Dra. Thaís Gaudencio do Rêgo}
@@ -120,16 +84,20 @@
 
 \begin{document}
 
-% Bloco 1: Capa, Sumário e Introdução
+% Bloco 1: Título, Definição e Lacuna (Slides 1 a 3)
 \input{bloco1_contexto}
 
-% Bloco 2: Metodologia
+% Bloco 2: Desenho, Tradução/Juiz e Métricas (Slides 4 a 6)
 \input{bloco2_metodologia}
 
-% Bloco 3: Resultados
+% Bloco 3: Resultados Sociais, Morais e Concordância (Slides 7 a 10)
 \input{bloco3_resultados}
 
-% Bloco 4: Conclusão e Fechamento
+% Bloco 4: Limitações e Conclusão (Slides 11 a 12)
 \input{bloco4_conclusoes}
+
+% Slides de Apoio para a Arguição (Apêndice A1 a A3)
+\appendix
+\input{bloco5_apoio}
 
 \end{document}

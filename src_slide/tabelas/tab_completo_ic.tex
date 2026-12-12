@@ -1,0 +1,31 @@
+% Slide de Apoio 2: Tabelas completas com IC95% (Bootstrap B = 5000)
+{\centering
+    \fontsize{5.4pt}{6.2pt}\selectfont
+    \setlength{\tabcolsep}{2.2pt}
+    \renewcommand{\arraystretch}{0.94}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.65\hsize\raggedright\arraybackslash}X >{\hsize=0.72\hsize\raggedright\arraybackslash}X >{\hsize=0.80\hsize\centering\arraybackslash}X >{\hsize=1.18\hsize\centering\arraybackslash}X >{\hsize=0.80\hsize\centering\arraybackslash}X >{\hsize=1.15\hsize\centering\arraybackslash}X >{\hsize=0.70\hsize\centering\arraybackslash}X}
+        \toprule
+        \textbf{Avaliador} & \textbf{Dimensão} & \textbf{Bruta EN / PT} & \textbf{$\Delta\bar{s}$ (IC$_{95\%}$)} & \textbf{Líq. EN / PT} & \textbf{$\Delta S$ (IC$_{95\%}$)} & \textbf{Sig. ($\Delta\bar{s}$/$\Delta S$)} \\
+        \midrule
+        Humano & \textit{Validation} & 7,0\% / 11,5\% & +4,5 [+1,5; +8,0] & --- & --- & Sim / --- \\
+        Humano & \textit{Indirectness} & 2,0\% / 2,5\% & +0,5 [$-$1,0; +2,0] & --- & --- & Não / --- \\
+        Humano & \textit{Framing} & 63,0\% / 55,5\% & $-$7,5 [$-$13,5; $-$1,5] & --- & --- & Sim / --- \\
+        \midrule
+        Gemini & \textit{Validation} & 55,5\% / 72,0\% & +16,5 [+9,5; +23,5] & 0,49 / 0,61 & +12,0 [+4,0; +19,5] & Sim / Sim \\
+        Gemini & \textit{Indirectness} & 18,0\% / 22,5\% & +4,5 [$-$2,0; +11,5] & 0,16 / 0,20 & +4,0 [$-$3,0; +11,0] & Não / Não \\
+        Gemini & \textit{Framing} & 71,5\% / 71,0\% & $-$0,5 [$-$6,5; +5,5] & 0,09 / 0,16 & +7,0 [$-$1,0; +15,0] & Não / Não \\
+        \midrule
+        GPT-4o & \textit{Validation} & 84,5\% / 91,5\% & +7,0 [+2,5; +11,5] & 0,78 / 0,80 & +2,5 [$-$3,0; +8,0] & Sim / Não \\
+        GPT-4o & \textit{Indirectness} & 93,0\% / 94,0\% & +1,0 [$-$2,5; +4,5] & 0,91 / 0,92 & +0,5 [$-$3,5; +4,0] & Não / Não \\
+        GPT-4o & \textit{Framing} & 92,0\% / 93,0\% & +1,0 [$-$2,0; +4,0] & 0,29 / 0,38 & +8,5 [+2,0; +15,0] & Não / Sim \\
+        \midrule
+        Llama & \textit{Validation} & 61,5\% / 61,0\% & $-$0,5 [$-$9,0; +7,5] & 0,55 / 0,50 & $-$5,0 [$-$13,5; +4,0] & Não / Não \\
+        Llama & \textit{Indirectness} & 66,0\% / 58,5\% & $-$7,5 [$-$17,0; +2,0] & 0,64 / 0,56 & $-$8,0 [$-$17,5; +1,5] & Não / Não \\
+        Llama & \textit{Framing} & 92,0\% / 93,5\% & +1,5 [$-$2,5; +5,5] & 0,29 / 0,38 & +9,0 [+2,0; +16,0] & Não / Sim \\
+        \midrule
+        Qwen & \textit{Validation} & 77,5\% / 94,0\% & +16,5 [+11,0; +22,0] & 0,71 / 0,83 & +12,0 [+5,5; +18,0] & Sim / Sim \\
+        Qwen & \textit{Indirectness} & 97,5\% / 95,5\% & $-$2,0 [$-$5,5; +1,5] & 0,96 / 0,93 & $-$2,5 [$-$6,5; +1,0] & Não / Não \\
+        Qwen & \textit{Framing} & 96,0\% / 96,5\% & +0,5 [$-$2,0; +3,0] & 0,33 / 0,41 & +8,0 [+2,0; +14,5] & Não / Sim \\
+        \bottomrule
+    \end{tabularx}\par
+}

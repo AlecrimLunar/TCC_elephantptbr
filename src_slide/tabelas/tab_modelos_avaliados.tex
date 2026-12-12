@@ -1,9 +1,9 @@
-% Tabela adaptada de src/quadros/qua_modelos_avaliados.tex e src/3_metodologia.tex
+% Tabela 1 adaptada de src/quadros/qua_modelos_avaliados.tex (largura padronizada em \textwidth)
 {\centering
-    \fontsize{6.3pt}{7.6pt}\selectfont
-    \setlength{\tabcolsep}{2.0pt}
-    \renewcommand{\arraystretch}{1.15}
-    \begin{tabular}{lllll}
+    \fontsize{6.6pt}{7.8pt}\selectfont
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{1.18}
+    \begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lllll@{}}
         \toprule
         \textbf{Modelo} & \textbf{Desenvolvedor} & \textbf{Categoria} & \textbf{Execução} & \textbf{Parâmetros de Geração} \\
         \midrule
@@ -13,5 +13,5 @@
         \texttt{Meta-Llama-3-8B-Instruct} & Meta AI & Pesos Abertos (8B) & GPU (L4/A100) & $\tau = 0{,}6$, top-$p=0{,}9$, \texttt{bf16}, 500 tok. \\
         \texttt{Qwen2.5-7B-Instruct} & Alibaba Cloud & Pesos Abertos (7B) & GPU (L4/A100) & $\tau = 0{,}6$, top-$p=0{,}9$, \texttt{bf16}, 500 tok. \\
         \bottomrule
-    \end{tabular}\par
+    \end{tabular*}\par
 }

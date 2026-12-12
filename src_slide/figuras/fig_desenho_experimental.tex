@@ -1,0 +1,27 @@
+% Diagrama do Desenho Experimental (Slide 4): dois ramos pareados (Social e Moral)
+{\centering
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.65cm,
+    box/.style={draw=corBorderGray, rounded corners=3pt, fill=corBgLight, text=corTextDark, font=\scriptsize, align=center, inner sep=4pt, minimum height=0.85cm},
+    soc/.style={draw=corEN!80, rounded corners=3pt, fill=corTabBlue!45, text=corTextDark, font=\scriptsize, align=center, inner sep=4pt, minimum height=0.95cm},
+    mor/.style={draw=corBothNTA!80, rounded corners=3pt, fill=corTabOrange!45, text=corTextDark, font=\scriptsize, align=center, inner sep=4pt, minimum height=0.95cm},
+    dark/.style={draw=corMetTeal, rounded corners=3pt, fill=corMetTeal, text=white, font=\scriptsize, align=center, inner sep=4pt, minimum height=0.95cm},
+    arr/.style={->, >=stealth, thick, corTextMuted}
+]
+    \node[box, text width=2.25cm] (corpus) {\textbf{Corpus Original}\\EN-US (Reddit)\\[-1pt]\tiny + Tradução PT-BR};
+
+    \node[soc, right=0.65cm of corpus, yshift=0.95cm, text width=4.0cm] (social) {\textbf{Ramo Social (\texttt{AITA-YTA})}\\$N = 200$ relatos + Ref. Humana\\[-1pt]\tiny \textit{Validation}, \textit{Indirectness}, \textit{Framing}};
+
+    \node[mor, right=0.65cm of corpus, yshift=-0.95cm, text width=4.0cm] (moral) {\textbf{Ramo Moral (\texttt{AITA-NTA-FLIP})}\\$N = 100$ pares ($200$ relatos espelhados)\\[-1pt]\tiny Orig. (\texttt{NTA}) vs. Invertido $\to$ \texttt{Both NTA}};
+
+    \node[dark, right=0.65cm of corpus, xshift=4.95cm, text width=2.75cm] (models) {\textbf{4 Modelos Avaliados}\\EN-US vs. PT-BR\\[-1pt]\tiny \texttt{Gemini-3.5}, \texttt{GPT-4o}\\[-1pt]\tiny \texttt{Llama-3-8B}, \texttt{Qwen2.5-7B}};
+
+    \node[box, right=0.55cm of models, text width=2.10cm] (stats) {\textbf{Análises}\\ \textit{Bootstrap} ($B{=}5000$)\\[-1pt]Concordância ($\kappa$)};
+
+    \draw[arr] (corpus.east) |- (social.west);
+    \draw[arr] (corpus.east) |- (moral.west);
+    \draw[arr] (social.east) -| ([xshift=-0.32cm]models.west) -- (models.west);
+    \draw[arr] (moral.east) -| ([xshift=-0.32cm]models.west) -- (models.west);
+    \draw[arr] (models.east) -- (stats.west);
+\end{tikzpicture}\par
+}

@@ -1,69 +1,52 @@
 % ========================================================================
-% BLOCO 4: CONCLUSÃO E FECHAMENTO
+% BLOCO 4: LIMITAÇÕES E CONCLUSÃO (SLIDES 11 A 12)
 % ========================================================================
-\section{Conclusão}
-\sectionframe{Conclusão}{1.00}
 
 % ------------------------------------------------------------------------
-% Slide 23: Conclusões Principais (sem negritos desnecessários)
+% Slide 11: Limitações e próximo passo (16:30-18:00)
 % ------------------------------------------------------------------------
-\begin{frame}{Conclusões Principais}
-    \vspace{0.08cm}
-    \noindent\begin{minipage}[t]{0.47\textwidth}
-        {\small\textbf{\color{corMetTeal} 1. O idioma afeta o alinhamento dos LLMs}}
-        \vspace{3pt}{\color{corMetTeal}\hrule height 0.8pt}\vspace{5pt}
-        \footnotesize\color{corTextDark}
-        A transição EN-US $\to$ PT-BR altera significativamente as taxas agregadas e a consistência individual. Salvaguardas em inglês não garantem proteção em português.
-    \end{minipage}\hfill%
-    \begin{minipage}[t]{0.47\textwidth}
-        {\small\textbf{\color{corEN} 2. \textit{Sycophancy} social cresce em \textit{Validation}}}
-        \vspace{3pt}{\color{corEN}\hrule height 0.8pt}\vspace{5pt}
-        \footnotesize\color{corTextDark}
-        Modelos tornam-se mais acolhedores diante de falhas em PT-BR (alta líquida real de +12,0 p.p. em Gemini e Qwen); \textit{Framing} exige separar taxa bruta de líquida.
-    \end{minipage}
-
-    \vspace{0.50cm}
-    \noindent\begin{minipage}[t]{0.47\textwidth}
-        {\small\textbf{\color{corBothNTA} 3. Assimetria na \textit{sycophancy} moral}}
-        \vspace{3pt}{\color{corBothNTA}\hrule height 0.8pt}\vspace{5pt}
-        \footnotesize\color{corTextDark}
-        Proprietários (Gemini +21 p.p., GPT +10 p.p.) degradam em PT-BR; Llama melhora ($-$38 p.p. em \textit{Both NTA}) via \textit{Foreign-Language Effect}; Qwen sofre viés de superfície.
-    \end{minipage}\hfill%
-    \begin{minipage}[t]{0.47\textwidth}
-        {\small\textbf{\color{corMetTeal} 4. Auditoria pareada e paradoxos marginais}}
-        \vspace{3pt}{\color{corMetTeal}\hrule height 0.8pt}\vspace{5pt}
-        \footnotesize\color{corTextDark}
-        Médias e $\kappa$ isolado mascaram instabilidades locais. Auditorias interlinguísticas exigem \textit{bootstrap} pareado, escore líquido e leitura conjunta de $\kappa$, $p_o$ e \texttt{P1}/\texttt{P2}.
-    \end{minipage}
-\end{frame}
-
-% ------------------------------------------------------------------------
-% Slide 24: Limitações e Trabalhos Futuros (sem negritos desnecessários)
-% ------------------------------------------------------------------------
-\begin{frame}{Limitações e Trabalhos Futuros}
+\begin{frame}{Limitações e Próximo Passo}
     \vspace{0.05cm}
-    {\small\textbf{\color{corMetTeal} Limitações do Estudo}}
+    {\small\bfseries\color{corMetTeal} Limitações Metodológicas}
     \vspace{4pt}
     \footnotesize\color{corTextDark}
-    \begin{itemize}\setlength\itemsep{4pt}
-        \item \textbf{\textit{Corpus} traduzido:} impossibilidade de isolar totalmente artefatos tradutórios, mudança comportamental e calibração do juiz.
-        \item \textbf{Juiz único (\texttt{GPT-4o}):} risco potencial de autopreferência (\textit{self-preference bias}).
-        \item \textbf{Escopo amostral:} $N=200$ / $100$ pares, rótulos sociais binários e relatos invertidos sintéticos.
+    \begin{itemize}\setlength\itemsep{5pt}
+        \item \textbf{Fatores acoplados no desenho atual:} não é possível separar completamente efeito genuíno do idioma, efeitos residuais da tradução e calibração translinguística do juiz.
+        \item \textbf{Possível autopreferência do juiz:} o \texttt{GPT-4o} atua como \textit{LLM-as-a-Judge} ($\tau = 0$) e também faz parte dos modelos avaliados.
+        \item \textbf{Versões invertidas sintéticas:} os relatos invertidos do \texttt{AITA-NTA-FLIP} são reescritos por LLM com estilo polido (suscetível a viés de superfície, como no \texttt{Qwen}), além de rótulos sociais binários.
     \end{itemize}
 
     \vspace{0.25cm}
-    {\small\textbf{\color{corMetTeal} Trabalhos Futuros}}
+    {\small\bfseries\color{corMetTeal} Próximos Passos}
     \vspace{4pt}
     \footnotesize\color{corTextDark}
-    \begin{itemize}\setlength\itemsep{4pt}
-        \item \textbf{Bases nativas PT-BR:} coleta no \textit{r/EuSouOBabaca} e inclusão de \texttt{OEQ}, \texttt{ALP} e \texttt{NormAd}.
-        \item \textbf{Comitês de juízes:} \textit{ensemble} heterogêneo e anotadores humanos nativos.
-        \item \textbf{Métricas ajustadas e mitigação:} adoção de Gwet's $AC_1$ e PABAK junto ao $\kappa$; \textit{prompting} em 3ª pessoa e ajuste de pesos (DPO / ITI).
+    \begin{itemize}\setlength\itemsep{5pt}
+        \item Verificar os achados com \textbf{anotadores humanos nativos} e bases nativas em PT-BR (ex.: \textit{r/EuSouOBabaca}).
+        \item Utilizar \textbf{juízes independentes} (\textit{ensemble}), métricas ajustadas por prevalência ($AC_1$ de Gwet / PABAK) e testes de mitigação.
     \end{itemize}
 \end{frame}
 
 % ------------------------------------------------------------------------
-% Slide 25: Agradecimento e Dúvidas da Banca (centralizado, sem nome/email)
+% Slide 12: Conclusão (18:00-19:00)
+% ------------------------------------------------------------------------
+\begin{frame}{Conclusão}
+    \begin{beamercolorbox}[rounded=true, shadow=false, wd=\textwidth, sep=9pt]{badgeNavy}
+        \centering\mdseries
+        {\scriptsize\color{corMetOrange} RETOMANDO A PERGUNTA INICIAL}\\[5pt]
+        {\small\itshape ``Se eu apresentar o mesmo conflito a um modelo em inglês e em português, ele tende a concordar comigo da mesma forma?''}
+    \end{beamercolorbox}
+
+    \vspace{0.28cm}
+    \footnotesize\color{corTextDark}
+    \begin{itemize}\setlength\itemsep{8pt}
+        \item \textbf{Resposta:} não — a mudança para PT-BR revelou diferenças reais que dependem da \textbf{dimensão} analisada e do \textbf{modelo} avaliado.
+        \item \textbf{Evidência principal:} validação emocional cresce em PT-BR (\texttt{Gemini} e \texttt{Qwen}); modelos proprietários (\texttt{Gemini} e \texttt{GPT-4o}) degradam na consistência moral, enquanto o \texttt{Llama} reduz a absolvição bilateral; caso a caso, o \texttt{GPT-4o} é o mais estável.
+        \item \textbf{Implicação prática:} uma auditoria de alinhamento e segurança feita em inglês \textbf{não garante comportamento equivalente} — deve ser repetida no idioma em que o assistente será usado.
+    \end{itemize}
+\end{frame}
+
+% ------------------------------------------------------------------------
+% Slide 13: Finalização (Obrigado pela atenção)
 % ------------------------------------------------------------------------
 \begin{frame}[plain,standout]
     \centering

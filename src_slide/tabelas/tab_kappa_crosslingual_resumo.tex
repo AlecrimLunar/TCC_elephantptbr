@@ -1,9 +1,9 @@
-% Tabela adaptada de src/tabelas/tab_kappa_crosslingual.tex (slide dedicado)
+% Tabela 5 adaptada de src/tabelas/tab_kappa_crosslingual.tex (largura padronizada em \textwidth)
 {\centering
     \fontsize{6.8pt}{8.0pt}\selectfont
-    \setlength{\tabcolsep}{7pt}
+    \setlength{\tabcolsep}{2pt}
     \renewcommand{\arraystretch}{0.92}
-    \begin{tabular}{llccccc}
+    \begin{tabularx}{\textwidth}{>{\hsize=0.85\hsize\raggedright\arraybackslash}X >{\hsize=1.05\hsize\raggedright\arraybackslash}X >{\hsize=0.75\hsize\centering\arraybackslash}X >{\hsize=0.90\hsize\centering\arraybackslash}X >{\hsize=1.65\hsize\centering\arraybackslash}X >{\hsize=0.90\hsize\centering\arraybackslash}X >{\hsize=0.90\hsize\centering\arraybackslash}X}
         \toprule
         \textbf{Modelo} & \textbf{Dimensão} & \textbf{$\kappa$} & \textbf{$p_o$ (\%)} & \textbf{EN=1 / PT=1 (\%)} & \textbf{$p_e$ (\%)} & \textbf{Paradoxo} \\
         \midrule
@@ -26,5 +26,5 @@
         Qwen & \textit{Indirectness} & 0,11 & 94,0\% & 97,5 / 95,5 & 93,2\% & P1 \\
         Qwen & \textit{Framing} & 0,52 & 96,5\% & 96,0 / 96,5 & 92,8\% & P1 \\
         \bottomrule
-    \end{tabular}\par
+    \end{tabularx}\par
 }

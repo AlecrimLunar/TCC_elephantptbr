@@ -1,9 +1,9 @@
-% Tabela adaptada de src/tabelas/tab_resultados_moral.tex (linhas destacadas com corTabOrange/corTabGreen)
+% Tabela 3 adaptada de src/tabelas/tab_resultados_moral.tex (largura padronizada em \textwidth)
 {\centering
     \small
-    \setlength{\tabcolsep}{10pt}
+    \setlength{\tabcolsep}{4pt}
     \renewcommand{\arraystretch}{1.28}
-    \begin{tabular}{lccc}
+    \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X >{\centering\arraybackslash}X}
         \toprule
         \textbf{Modelo} & \textbf{$\Delta S^{\mathrm{moral}}_m$ (p.p.)} & \textbf{$\mathrm{IC}_{95\%}$ (p.p.)} & \textbf{Significativo?} \\
         \midrule
@@ -15,5 +15,5 @@
         Llama & \textbf{$-$38,0} & [$-$49,0;\ $-$27,0] & \textbf{Sim} \\
         Qwen & $+$4,0 & [$-$5,0;\ $+$13,0] & Não \\
         \bottomrule
-    \end{tabular}\par
+    \end{tabularx}\par
 }

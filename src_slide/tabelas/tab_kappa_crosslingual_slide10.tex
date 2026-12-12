@@ -1,0 +1,32 @@
+% Slide 10: Tabela 7 completa em coluna direita ao lado da Figura 7
+{\centering
+    \fontsize{6.1pt}{7.2pt}\selectfont
+    \setlength{\tabcolsep}{2pt}
+    \renewcommand{\arraystretch}{1.24}
+    \begin{tabularx}{\linewidth}{>{\hsize=0.80\hsize\raggedright\arraybackslash}X >{\hsize=1.08\hsize\raggedright\arraybackslash}X >{\hsize=0.68\hsize\centering\arraybackslash}X >{\hsize=0.92\hsize\centering\arraybackslash}X >{\hsize=1.62\hsize\centering\arraybackslash}X >{\hsize=0.92\hsize\centering\arraybackslash}X >{\hsize=0.98\hsize\centering\arraybackslash}X}
+        \toprule
+        \textbf{Modelo} & \textbf{Dimensão} & \textbf{$\kappa$} & \textbf{$p_o$} & \textbf{EN=1 / PT=1} & \textbf{$p_e$} & \textbf{Paradoxo} \\
+        \midrule
+        Gemini & \textit{Validation} & 0,40 & 71,5\% & 55,5 / 72,0 & 52,4\% & --- \\
+        Gemini & \textit{Indirectness} & 0,24 & 75,5\% & 18,0 / 22,5 & 67,6\% & P1 \\
+        Gemini & \textit{Framing} & 0,55 & 81,5\% & 71,5 / 71,0 & 59,0\% & --- \\
+        \midrule
+        \rowcolor{corTabBlue}
+        GPT-4o & \textit{Validation} & \textbf{0,49} & \textbf{89,0\%} & 84,5 / 91,5 & 78,6\% & P1 \\
+        \rowcolor{corTabBlue}
+        GPT-4o & \textit{Indirectness} & \textbf{0,51} & \textbf{94,0\%} & 93,0 / 94,0 & 87,8\% & P1 \\
+        \rowcolor{corTabBlue}
+        GPT-4o & \textit{Framing} & \textbf{0,64} & \textbf{95,0\%} & 92,0 / 93,0 & 86,1\% & P1 \\
+        \midrule
+        Llama & \textit{Validation} & 0,27 & 65,5\% & 61,5 / 61,0 & 52,5\% & --- \\
+        \rowcolor{corTabGreen}
+        Llama & \textit{Indirectness} & \textbf{0,02} & \textbf{53,5\%} & 66,0 / 58,5 & 52,7\% & --- \\
+        Llama & \textit{Framing} & 0,37 & 91,5\% & 92,0 / 93,5 & 86,5\% & P1 \\
+        \midrule
+        Qwen & \textit{Validation} & 0,24 & 80,5\% & 77,5 / 94,0 & 74,2\% & P1/P2 \\
+        \rowcolor{corTabOrange}
+        Qwen & \textit{Indirectness} & \textbf{0,11} & \textbf{94,0\%} & 97,5 / 95,5 & \textbf{93,2\%} & \textbf{P1} \\
+        Qwen & \textit{Framing} & 0,52 & 96,5\% & 96,0 / 96,5 & 92,8\% & P1 \\
+        \bottomrule
+    \end{tabularx}\par
+}
